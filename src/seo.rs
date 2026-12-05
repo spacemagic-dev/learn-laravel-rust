@@ -237,7 +237,10 @@ pub fn home() -> Head {
         .schema(
             Thing::new("SoftwareSourceCode")
                 .set("name", "Learn Laravel Rust source code")
-                .set("description", "The full Laravel Rust app the course runs in and teaches from.")
+                .set(
+                    "description",
+                    "The full Laravel Rust app the course runs in and teaches from.",
+                )
                 .set("codeRepository", REPOSITORY)
                 .set("url", REPOSITORY)
                 .set("programmingLanguage", json!(["Rust", "TypeScript"]))

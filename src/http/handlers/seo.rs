@@ -66,7 +66,9 @@ pub async fn llms() -> Response {
                 "- [Who’s behind this course]({url}/about): the author, Space Magic, and how every lesson is checked"
             ),
             "- [Space Magic](https://spacemagic.dev): the software studio that made the course".to_owned(),
-            format!("- [Source code on GitHub]({REPOSITORY}): the full Laravel Rust app the course runs in, MIT licensed"),
+            format!(
+                "- [Source code on GitHub]({REPOSITORY}): the full Laravel Rust app the course runs in, MIT licensed"
+            ),
         ]);
     }
 
