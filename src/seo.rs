@@ -8,6 +8,7 @@ use serde_json::{Value, json};
 use crate::http::handlers::learn;
 
 pub const SITE_NAME: &str = "Learn Laravel Rust";
+pub const REPOSITORY: &str = "https://github.com/spacemagic-dev/learn-laravel-rust";
 const HOME_TITLE: &str = "Learn Laravel Rust: a free visual course by Space Magic";
 pub const DESCRIPTION: &str = "Learn Laravel Rust by taking a real app apart. Free, visual lessons for PHP developers: \
                            routing, queues, models, auth and Rust basics.";
@@ -232,6 +233,18 @@ pub fn home() -> Head {
                 .name("Space Magic")
                 .url("https://spacemagic.dev")
                 .logo(logo),
+        )
+        .schema(
+            Thing::new("SoftwareSourceCode")
+                .set("name", "Learn Laravel Rust source code")
+                .set("description", "The full Laravel Rust app the course runs in and teaches from.")
+                .set("codeRepository", REPOSITORY)
+                .set("url", REPOSITORY)
+                .set("programmingLanguage", json!(["Rust", "TypeScript"]))
+                .set("runtimePlatform", "Laravel Rust 0.1.4")
+                .set("license", "https://opensource.org/licenses/MIT")
+                .set("isBasedOn", format!("{url}/"))
+                .set("author", provider.clone()),
         )
         .schema(
             Thing::new("Course")

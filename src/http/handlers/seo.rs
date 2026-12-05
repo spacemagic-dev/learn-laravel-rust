@@ -1,7 +1,7 @@
 use laravel::prelude::*;
 
 use crate::http::handlers::learn;
-use crate::seo::{DESCRIPTION, LESSONS, QUIZZES, SITE_NAME, quiz_url, site_url, video_sitemap_entry};
+use crate::seo::{DESCRIPTION, LESSONS, QUIZZES, REPOSITORY, SITE_NAME, quiz_url, site_url, video_sitemap_entry};
 
 /// Lets crawlers in everywhere but the JSON API, and points them at the sitemap.
 pub async fn robots() -> Response {
@@ -66,9 +66,7 @@ pub async fn llms() -> Response {
                 "- [Who’s behind this course]({url}/about): the author, Space Magic, and how every lesson is checked"
             ),
             "- [Space Magic](https://spacemagic.dev): the software studio that made the course".to_owned(),
-            "- [Source code on GitHub](https://github.com/spacemagic-dev/learn-laravel-rust): the full Laravel Rust app \
-             the course runs in, MIT licensed"
-                .to_owned(),
+            format!("- [Source code on GitHub]({REPOSITORY}): the full Laravel Rust app the course runs in, MIT licensed"),
         ]);
     }
 
