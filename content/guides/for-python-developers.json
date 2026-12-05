@@ -1,179 +1,139 @@
 {
-  "path": "/learn/for-python-developers",
-  "seoTitle": "Laravel Rust for Python & Django developers | Space Magic",
-  "description": "Coming from Django, FastAPI or Flask? Laravel Rust in your terms: urls.py to routes, the ORM, migrations, Pydantic-style validation and Celery-style queues.",
-  "eyebrow": "Guide for Python developers",
-  "h1": "Laravel Rust for Python developers",
-  "intro": "If you’ve built with Django, much of Laravel Rust will feel familiar: batteries included, with an ORM, migrations, auth and a command line in one framework. If you come from FastAPI, its typed request structs will feel like Pydantic models. The differences: it’s compiled, and async from top to bottom.",
-  "updated": "Written for laravel-rust 0.1 (public beta, December 2026). Details may change before 1.0.",
-  "blocks": [
-    {
-      "type": "map",
-      "title": "What you know, in Laravel Rust",
-      "from": "Django, FastAPI and Flask",
-      "rows": [
-        [
-          "`urls.py` or `@app.get(...)`",
-          "Route files: `src/routes/web.rs` and `src/routes/api.rs`"
-        ],
-        [
-          "Views or path operation functions",
-          "Handlers: async functions in `src/http/handlers`"
-        ],
-        [
-          "Django models",
-          "`#[model]` structs, one field per column"
-        ],
-        [
-          "`makemigrations` and `migrate`",
-          "`laravel make:migration` and `laravel migrate`",
-          "You write migrations yourself, and they only go forward."
-        ],
-        [
-          "Django forms or Pydantic models",
-          "`#[laravel::input]` structs with `#[validate(...)]` rules"
-        ],
-        [
-          "Celery or RQ",
-          "Queued jobs and `laravel queue:work`, with retries and backoff"
-        ],
-        [
-          "`django.contrib.auth` and sessions",
-          "Sessions, `Auth<User>` and CSRF protection, built in"
-        ],
-        [
-          "Django middleware",
-          "`#[middleware]` functions"
-        ],
-        [
-          "`manage.py` commands",
-          "`laravel <command>`, and your own `#[command]` functions"
-        ],
-        [
-          "Jinja2 or Django templates",
-          "MiniJinja views (Jinja syntax), or React pages through Inertia"
-        ],
-        [
-          "`settings.py` and environment variables",
-          "`.env` and typed config sections in `src/config`"
-        ],
-        [
-          "pytest and the test client",
-          "`#[laravel::test]` functions with `app.get(\"/\")`"
-        ],
-        [
-          "`asyncio` and `async def`",
-          "`async fn` and `.await`, on the Tokio runtime"
-        ]
-      ]
-    },
-    {
-      "type": "compare",
-      "title": "A model and a query",
-      "left": {
-        "label": "Django",
-        "code": "class Post(models.Model):\n    title = models.CharField(max_length=255)\n    votes = models.IntegerField(default=0)\n\nposts = Post.objects.filter(votes__gt=100).order_by(\"-id\")"
-      },
-      "right": {
-        "label": "Laravel Rust",
-        "code": "#[model]\npub struct Post {\n    pub id: i64,\n    pub title: String,\n    pub votes: i64,\n}\n\nlet posts = Post::query()\n    .filter(Post::votes.gt(100))\n    .order_by(Post::id.desc())\n    .get()\n    .await?;"
-      },
-      "note": "The table itself comes from a migration, and the struct mirrors it. A misspelt `Post::voets` is a compile error, not an exception in production."
-    },
-    {
-      "type": "compare",
-      "title": "Validating a request",
-      "left": {
-        "label": "FastAPI with Pydantic",
-        "code": "class SignUp(BaseModel):\n    email: EmailStr\n    name: str = Field(max_length=50)\n\n@app.post(\"/signup\")\nasync def signup(body: SignUp):\n    ..."
-      },
-      "right": {
-        "label": "Laravel Rust",
-        "code": "#[laravel::input]\n#[validate(anyone)]\npub struct SignUp {\n    #[validate(required, email)]\n    email: String,\n    #[validate(required, max_length(50))]\n    name: String,\n}\n\n// route.post(\"/signup\", signup);\npub async fn signup(Valid(body): Valid<SignUp>) -> laravel::Result<Redirect> {\n    // runs only when every rule passed\n}"
-      }
-    },
-    {
-      "type": "text",
-      "title": "What will feel different",
-      "body": [
-        "Types are enforced, not hinted. It’s like running mypy in strict mode, except nothing runs until the types agree.",
-        "There’s no surprise `None`: a value that may be missing is an `Option`, and the compiler makes you handle the empty case. Exceptions become values: functions return `Result`, and `?` passes an error up the way an uncaught exception would.",
-        "Ownership is the new idea: each value has one owner, and you lend it with `&` or copy it with `.clone()`. Indentation doesn’t matter; braces and semicolons do.",
-        "It’s compiled: saving a file rebuilds the server in a few seconds, and the result is one fast binary instead of an interpreter and a virtualenv."
-      ]
-    },
-    {
-      "type": "path",
-      "title": "Where to start",
-      "steps": [
+    "path": "/learn/for-python-developers",
+    "seoTitle": "Laravel Rust for Python & Django developers | Space Magic",
+    "description": "Coming from Django, FastAPI or Flask? Laravel Rust in your terms: urls.py to routes, the ORM, migrations, Pydantic-style validation and Celery-style queues.",
+    "eyebrow": "Guide for Python developers",
+    "h1": "Laravel Rust for Python developers",
+    "intro": "If you’ve built with Django, much of Laravel Rust will feel familiar: batteries included, with an ORM, migrations, auth and a command line in one framework. If you come from FastAPI, its typed request structs will feel like Pydantic models. The differences: it’s compiled, and async from top to bottom.",
+    "updated": "Written for laravel-rust 0.1 (public beta, December 2026). Details may change before 1.0.",
+    "blocks": [
         {
-          "href": "/learn/rust",
-          "title": "Rust for PHP developers",
-          "why": "Ownership, `Option`, `Result` and `async`, with real compiler errors; the PHP side maps easily to Python."
+            "type": "map",
+            "title": "What you know, in Laravel Rust",
+            "from": "Django, FastAPI and Flask",
+            "rows": [
+                ["`urls.py` or `@app.get(...)`", "Route files: `src/routes/web.rs` and `src/routes/api.rs`"],
+                ["Views or path operation functions", "Handlers: async functions in `src/http/handlers`"],
+                ["Django models", "`#[model]` structs, one field per column"],
+                [
+                    "`makemigrations` and `migrate`",
+                    "`laravel make:migration` and `laravel migrate`",
+                    "You write migrations yourself, and they only go forward."
+                ],
+                ["Django forms or Pydantic models", "`#[laravel::input]` structs with `#[validate(...)]` rules"],
+                ["Celery or RQ", "Queued jobs and `laravel queue:work`, with retries and backoff"],
+                ["`django.contrib.auth` and sessions", "Sessions, `Auth<User>` and CSRF protection, built in"],
+                ["Django middleware", "`#[middleware]` functions"],
+                ["`manage.py` commands", "`laravel <command>`, and your own `#[command]` functions"],
+                ["Jinja2 or Django templates", "MiniJinja views (Jinja syntax), or React pages through Inertia"],
+                ["`settings.py` and environment variables", "`.env` and typed config sections in `src/config`"],
+                ["pytest and the test client", "`#[laravel::test]` functions with `app.get(\"/\")`"],
+                ["`asyncio` and `async def`", "`async fn` and `.await`, on the Tokio runtime"]
+            ]
         },
         {
-          "href": "/learn/structure",
-          "title": "File structure",
-          "why": "Where things live, compared with a Django project’s layout."
+            "type": "compare",
+            "title": "A model and a query",
+            "left": {
+                "label": "Django",
+                "code": "class Post(models.Model):\n    title = models.CharField(max_length=255)\n    votes = models.IntegerField(default=0)\n\nposts = Post.objects.filter(votes__gt=100).order_by(\"-id\")"
+            },
+            "right": {
+                "label": "Laravel Rust",
+                "code": "#[model]\npub struct Post {\n    pub id: i64,\n    pub title: String,\n    pub votes: i64,\n}\n\nlet posts = Post::query()\n    .filter(Post::votes.gt(100))\n    .order_by(Post::id.desc())\n    .get()\n    .await?;"
+            },
+            "note": "The table itself comes from a migration, and the struct mirrors it. A misspelt `Post::voets` is a compile error, not an exception in production."
         },
         {
-          "href": "/learn/models",
-          "title": "Models & database",
-          "why": "The ORM with the SQL it generates, next to a live table."
+            "type": "compare",
+            "title": "Validating a request",
+            "left": {
+                "label": "FastAPI with Pydantic",
+                "code": "class SignUp(BaseModel):\n    email: EmailStr\n    name: str = Field(max_length=50)\n\n@app.post(\"/signup\")\nasync def signup(body: SignUp):\n    ..."
+            },
+            "right": {
+                "label": "Laravel Rust",
+                "code": "#[laravel::input]\n#[validate(anyone)]\npub struct SignUp {\n    #[validate(required, email)]\n    email: String,\n    #[validate(required, max_length(50))]\n    name: String,\n}\n\n// route.post(\"/signup\", signup);\npub async fn signup(Valid(body): Valid<SignUp>) -> laravel::Result<Redirect> {\n    // runs only when every rule passed\n}"
+            }
         },
         {
-          "href": "/learn/forms",
-          "title": "Forms & validation",
-          "why": "Typed input structs, close to Pydantic, with a real form to break."
+            "type": "text",
+            "title": "What will feel different",
+            "body": [
+                "Types are enforced, not hinted. It’s like running mypy in strict mode, except nothing runs until the types agree.",
+                "There’s no surprise `None`: a value that may be missing is an `Option`, and the compiler makes you handle the empty case. Exceptions become values: functions return `Result`, and `?` passes an error up the way an uncaught exception would.",
+                "Ownership is the new idea: each value has one owner, and you lend it with `&` or copy it with `.clone()`. Indentation doesn’t matter; braces and semicolons do.",
+                "It’s compiled: saving a file rebuilds the server in a few seconds, and the result is one fast binary instead of an interpreter and a virtualenv."
+            ]
+        },
+        {
+            "type": "path",
+            "title": "Where to start",
+            "steps": [
+                {
+                    "href": "/learn/rust",
+                    "title": "Rust for PHP developers",
+                    "why": "Ownership, `Option`, `Result` and `async`, with real compiler errors; the PHP side maps easily to Python."
+                },
+                {
+                    "href": "/learn/structure",
+                    "title": "File structure",
+                    "why": "Where things live, compared with a Django project’s layout."
+                },
+                {
+                    "href": "/learn/models",
+                    "title": "Models & database",
+                    "why": "The ORM with the SQL it generates, next to a live table."
+                },
+                {
+                    "href": "/learn/forms",
+                    "title": "Forms & validation",
+                    "why": "Typed input structs, close to Pydantic, with a real form to break."
+                }
+            ]
+        },
+        {
+            "type": "faq",
+            "items": [
+                {
+                    "q": "Is Laravel Rust like Django?",
+                    "a": "In spirit, yes: batteries included, conventions over configuration, and an ORM, migrations, auth and a command line in one framework. The names follow PHP’s Laravel rather than Django."
+                },
+                {
+                    "q": "Can I use Jinja-style templates?",
+                    "a": "Yes. Besides React pages through Inertia, Laravel Rust renders server-side views with MiniJinja, which uses Jinja’s template syntax."
+                },
+                {
+                    "q": "Is it async like FastAPI?",
+                    "a": "Yes, throughout: handlers are async functions on the Tokio runtime, and blocking work moves to a thread pool with `task::spawn_blocking`."
+                },
+                {
+                    "q": "Do I need to learn PHP first?",
+                    "a": "No. The lessons compare with PHP’s Laravel because the names come from there, but the Rust side stands on its own, and this page maps it to Python."
+                }
+            ]
+        },
+        {
+            "type": "practice",
+            "quizzes": ["laravel-rust", "rust", "cloud"]
         }
-      ]
-    },
-    {
-      "type": "faq",
-      "items": [
+    ],
+    "related": [
         {
-          "q": "Is Laravel Rust like Django?",
-          "a": "In spirit, yes: batteries included, conventions over configuration, and an ORM, migrations, auth and a command line in one framework. The names follow PHP’s Laravel rather than Django."
+            "href": "/learn/for-javascript-developers",
+            "label": "For JavaScript developers"
         },
         {
-          "q": "Can I use Jinja-style templates?",
-          "a": "Yes. Besides React pages through Inertia, Laravel Rust renders server-side views with MiniJinja, which uses Jinja’s template syntax."
+            "href": "/learn/for-rust-developers",
+            "label": "For Rust developers"
         },
         {
-          "q": "Is it async like FastAPI?",
-          "a": "Yes, throughout: handlers are async functions on the Tokio runtime, and blocking work moves to a thread pool with `task::spawn_blocking`."
+            "href": "/learn/cheat-sheet",
+            "label": "PHP vs Rust cheat sheet"
         },
         {
-          "q": "Do I need to learn PHP first?",
-          "a": "No. The lessons compare with PHP’s Laravel because the names come from there, but the Rust side stands on its own, and this page maps it to Python."
+            "href": "/learn/glossary",
+            "label": "Glossary"
         }
-      ]
-    },
-    {
-      "type": "practice",
-      "quizzes": [
-        "laravel-rust",
-        "rust",
-        "cloud"
-      ]
-    }
-  ],
-  "related": [
-    {
-      "href": "/learn/for-javascript-developers",
-      "label": "For JavaScript developers"
-    },
-    {
-      "href": "/learn/for-rust-developers",
-      "label": "For Rust developers"
-    },
-    {
-      "href": "/learn/cheat-sheet",
-      "label": "PHP vs Rust cheat sheet"
-    },
-    {
-      "href": "/learn/glossary",
-      "label": "Glossary"
-    }
-  ]
+    ]
 }

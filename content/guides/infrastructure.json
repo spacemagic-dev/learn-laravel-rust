@@ -1,189 +1,150 @@
 {
-  "path": "/learn/infrastructure",
-  "seoTitle": "Laravel Rust server requirements, measured | Space Magic",
-  "description": "This site runs on a fraction of one CPU core and 1 GB of memory: 69 MB for the app, queue worker and HTTPS, 7 ms page renders, and a 130 KB first visit.",
-  "eyebrow": "Infrastructure",
-  "h1": "What it takes to run this site",
-  "intro": "Everything here (the lessons, the live queue, the database and HTTPS) runs on one very small virtual server. These are its specs and what the app actually uses, measured on the live server, not estimated.",
-  "updated": "Measured on the live server on 3 December 2026.",
-  "blocks": [
-    {
-      "type": "stats",
-      "items": [
+    "path": "/learn/infrastructure",
+    "seoTitle": "Laravel Rust server requirements, measured | Space Magic",
+    "description": "This site runs on a fraction of one CPU core and 1 GB of memory: 69 MB for the app, queue worker and HTTPS, 7 ms page renders, and a 130 KB first visit.",
+    "eyebrow": "Infrastructure",
+    "h1": "What it takes to run this site",
+    "intro": "Everything here (the lessons, the live queue, the database and HTTPS) runs on one very small virtual server. These are its specs and what the app actually uses, measured on the live server, not estimated.",
+    "updated": "Measured on the live server on 3 December 2026.",
+    "blocks": [
         {
-          "value": "69 MB",
-          "label": "of memory for the web server, the queue worker and HTTPS together"
+            "type": "stats",
+            "items": [
+                {
+                    "value": "69 MB",
+                    "label": "of memory for the web server, the queue worker and HTTPS together"
+                },
+                {
+                    "value": "7 ms",
+                    "label": "to render the home page on the server"
+                },
+                {
+                    "value": "130 KB",
+                    "label": "downloaded on a first visit: HTML, JavaScript and CSS, compressed"
+                },
+                {
+                    "value": "0.03",
+                    "label": "load average: the CPU is idle almost all the time"
+                }
+            ]
         },
         {
-          "value": "7 ms",
-          "label": "to render the home page on the server"
+            "type": "specs",
+            "title": "The server",
+            "rows": [
+                [
+                    "CPU",
+                    "A small share of one x86-64 core",
+                    "Two virtual CPUs are visible, with a guaranteed fraction of one physical core and short bursts above it."
+                ],
+                ["Memory", "1 GB", "952 MB usable. The whole machine, operating system included, uses about 272 MB."],
+                ["Swap", "2 GB", "A safety net that’s barely touched: 28 MB in use."],
+                ["Disk", "48 GB", "5 GB used, almost all of it by the operating system."],
+                ["Operating system", "Ubuntu 24.04 LTS", "A minimal install, with security updates."]
+            ]
         },
         {
-          "value": "130 KB",
-          "label": "downloaded on a first visit: HTML, JavaScript and CSS, compressed"
+            "type": "specs",
+            "title": "What runs on it",
+            "rows": [
+                [
+                    "Web server",
+                    "The app’s own binary, 29 MB of memory",
+                    "One process serves every request, asynchronously."
+                ],
+                [
+                    "Queue worker",
+                    "The same binary, running `queue:work`, 17 MB",
+                    "Runs the background jobs behind lessons 3 and 8."
+                ],
+                [
+                    "HTTPS",
+                    "A small reverse proxy, 23 MB",
+                    "Gets and renews its certificate automatically, compresses responses, and forwards to the app."
+                ],
+                [
+                    "Scheduler",
+                    "Cron",
+                    "Runs `schedule:run` once a minute, and resets the shared demo’s database every night."
+                ],
+                ["Database", "SQLite: one 188 KB file", "Next to the app. No database server to run."],
+                [
+                    "Not installed",
+                    "No PHP, no Node.js, no Docker",
+                    "There’s no language runtime on the server at all: the app is a compiled program."
+                ]
+            ]
         },
         {
-          "value": "0.03",
-          "label": "load average: the CPU is idle almost all the time"
+            "type": "text",
+            "title": "Why it needs so little",
+            "body": [
+                "Rust compiles the whole back end into one native program. There’s no interpreter, no garbage collector and no framework booting for each request: the app starts once and every request shares it. A request that renders a page takes 7 to 16 ms on this server; the health check takes half a millisecond.",
+                "One process handles many visitors at once. Handlers are async, so while one request waits on the database, the same thread serves others, instead of each visitor holding a worker process and its memory.",
+                "Vite builds the front end before it ever reaches the server: 27 static files, 976 KB on disk, 130 KB over the wire for a first visit. After that, moving between pages fetches only the next page’s data, a few kilobytes of JSON, because Inertia swaps the page in the browser."
+            ]
+        },
+        {
+            "type": "specs",
+            "title": "On disk",
+            "rows": [
+                ["The app", "73 MB", "One binary, with its routes, handlers and database migrations compiled in."],
+                ["Front end", "976 KB in 27 files", "JavaScript, CSS and images built by Vite."],
+                ["Database", "188 KB", "Every user, note, session and queued job of the shared demo."],
+                ["Lesson source", "1.7 MB", "A copy of the app’s code that the lessons read and display."]
+            ]
+        },
+        {
+            "type": "text",
+            "title": "Built elsewhere, run here",
+            "body": [
+                "Compiling Rust takes far more memory and CPU than running it, so this server never compiles anything. The binary is built on a developer’s machine, the front end by Vite, and both are packed into a 24 MB bundle and uploaded.",
+                "A full deploy (build, upload, database migrations and restart) takes 30 to 50 seconds. The swap from the old binary to the new one is a file rename, and the restart lets in-flight requests finish first."
+            ]
+        },
+        {
+            "type": "faq",
+            "items": [
+                {
+                    "q": "What’s the smallest server a Laravel Rust app can run on?",
+                    "a": "This site shows that a small share of one CPU core and 1 GB of memory are plenty for a small app with a queue worker and HTTPS. The app, worker and proxy use 69 MB together. Compiling is the heavy part, so build on another machine and deploy the binary."
+                },
+                {
+                    "q": "Do I need Node.js on the server?",
+                    "a": "No, unless you turn on server-side rendering for the React pages. Vite builds the front end ahead of time into static files, and the Rust app serves them."
+                },
+                {
+                    "q": "Do I need PHP?",
+                    "a": "No. Laravel Rust is a Rust framework: the server runs one compiled program and nothing else from the Laravel world."
+                },
+                {
+                    "q": "Is SQLite enough?",
+                    "a": "For a site like this, yes: the whole database is one 188 KB file next to the app. Laravel Rust also supports PostgreSQL, MySQL and MariaDB for when you outgrow it."
+                }
+            ]
+        },
+        {
+            "type": "practice",
+            "quizzes": ["cloud", "laravel-rust"],
+            "title": "How well do you know the cloud side?"
         }
-      ]
-    },
-    {
-      "type": "specs",
-      "title": "The server",
-      "rows": [
-        [
-          "CPU",
-          "A small share of one x86-64 core",
-          "Two virtual CPUs are visible, with a guaranteed fraction of one physical core and short bursts above it."
-        ],
-        [
-          "Memory",
-          "1 GB",
-          "952 MB usable. The whole machine, operating system included, uses about 272 MB."
-        ],
-        [
-          "Swap",
-          "2 GB",
-          "A safety net that’s barely touched: 28 MB in use."
-        ],
-        [
-          "Disk",
-          "48 GB",
-          "5 GB used, almost all of it by the operating system."
-        ],
-        [
-          "Operating system",
-          "Ubuntu 24.04 LTS",
-          "A minimal install, with security updates."
-        ]
-      ]
-    },
-    {
-      "type": "specs",
-      "title": "What runs on it",
-      "rows": [
-        [
-          "Web server",
-          "The app’s own binary, 29 MB of memory",
-          "One process serves every request, asynchronously."
-        ],
-        [
-          "Queue worker",
-          "The same binary, running `queue:work`, 17 MB",
-          "Runs the background jobs behind lessons 3 and 8."
-        ],
-        [
-          "HTTPS",
-          "A small reverse proxy, 23 MB",
-          "Gets and renews its certificate automatically, compresses responses, and forwards to the app."
-        ],
-        [
-          "Scheduler",
-          "Cron",
-          "Runs `schedule:run` once a minute, and resets the shared demo’s database every night."
-        ],
-        [
-          "Database",
-          "SQLite: one 188 KB file",
-          "Next to the app. No database server to run."
-        ],
-        [
-          "Not installed",
-          "No PHP, no Node.js, no Docker",
-          "There’s no language runtime on the server at all: the app is a compiled program."
-        ]
-      ]
-    },
-    {
-      "type": "text",
-      "title": "Why it needs so little",
-      "body": [
-        "Rust compiles the whole back end into one native program. There’s no interpreter, no garbage collector and no framework booting for each request: the app starts once and every request shares it. A request that renders a page takes 7 to 16 ms on this server; the health check takes half a millisecond.",
-        "One process handles many visitors at once. Handlers are async, so while one request waits on the database, the same thread serves others, instead of each visitor holding a worker process and its memory.",
-        "Vite builds the front end before it ever reaches the server: 27 static files, 976 KB on disk, 130 KB over the wire for a first visit. After that, moving between pages fetches only the next page’s data, a few kilobytes of JSON, because Inertia swaps the page in the browser."
-      ]
-    },
-    {
-      "type": "specs",
-      "title": "On disk",
-      "rows": [
-        [
-          "The app",
-          "73 MB",
-          "One binary, with its routes, handlers and database migrations compiled in."
-        ],
-        [
-          "Front end",
-          "976 KB in 27 files",
-          "JavaScript, CSS and images built by Vite."
-        ],
-        [
-          "Database",
-          "188 KB",
-          "Every user, note, session and queued job of the shared demo."
-        ],
-        [
-          "Lesson source",
-          "1.7 MB",
-          "A copy of the app’s code that the lessons read and display."
-        ]
-      ]
-    },
-    {
-      "type": "text",
-      "title": "Built elsewhere, run here",
-      "body": [
-        "Compiling Rust takes far more memory and CPU than running it, so this server never compiles anything. The binary is built on a developer’s machine, the front end by Vite, and both are packed into a 24 MB bundle and uploaded.",
-        "A full deploy (build, upload, database migrations and restart) takes 30 to 50 seconds. The swap from the old binary to the new one is a file rename, and the restart lets in-flight requests finish first."
-      ]
-    },
-    {
-      "type": "faq",
-      "items": [
+    ],
+    "related": [
         {
-          "q": "What’s the smallest server a Laravel Rust app can run on?",
-          "a": "This site shows that a small share of one CPU core and 1 GB of memory are plenty for a small app with a queue worker and HTTPS. The app, worker and proxy use 69 MB together. Compiling is the heavy part, so build on another machine and deploy the binary."
+            "href": "/learn/journey",
+            "label": "How a request flows"
         },
         {
-          "q": "Do I need Node.js on the server?",
-          "a": "No, unless you turn on server-side rendering for the React pages. Vite builds the front end ahead of time into static files, and the Rust app serves them."
+            "href": "/learn/jobs",
+            "label": "The live queue"
         },
         {
-          "q": "Do I need PHP?",
-          "a": "No. Laravel Rust is a Rust framework: the server runs one compiled program and nothing else from the Laravel world."
+            "href": "/learn/for-rust-developers",
+            "label": "For Rust developers"
         },
         {
-          "q": "Is SQLite enough?",
-          "a": "For a site like this, yes: the whole database is one 188 KB file next to the app. Laravel Rust also supports PostgreSQL, MySQL and MariaDB for when you outgrow it."
+            "href": "/learn/cheat-sheet",
+            "label": "PHP vs Rust cheat sheet"
         }
-      ]
-    },
-    {
-      "type": "practice",
-      "quizzes": [
-        "cloud",
-        "laravel-rust"
-      ],
-      "title": "How well do you know the cloud side?"
-    }
-  ],
-  "related": [
-    {
-      "href": "/learn/journey",
-      "label": "How a request flows"
-    },
-    {
-      "href": "/learn/jobs",
-      "label": "The live queue"
-    },
-    {
-      "href": "/learn/for-rust-developers",
-      "label": "For Rust developers"
-    },
-    {
-      "href": "/learn/cheat-sheet",
-      "label": "PHP vs Rust cheat sheet"
-    }
-  ]
+    ]
 }

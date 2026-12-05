@@ -1,218 +1,188 @@
 {
-  "path": "/learn/is-laravel-rust-production-ready",
-  "seoTitle": "Is Laravel Rust production-ready? | Space Magic",
-  "description": "Laravel Rust is in public beta at version 0.1.4. What’s solid, what’s missing next to PHP Laravel, and when to ship with it today or wait for 1.0.",
-  "eyebrow": "Production readiness",
-  "h1": "Is Laravel Rust ready for production?",
-  "intro": "Short answer: for a new, small or medium app that your team controls, yes, with care. For a large app that leans on Laravel’s PHP packages, not yet. Here are the details, checked against the framework’s own documentation.",
-  "updated": "Checked against laravel-rust 0.1.4 on 3 December 2026.",
-  "blocks": [
-    {
-      "type": "stats",
-      "items": [
+    "path": "/learn/is-laravel-rust-production-ready",
+    "seoTitle": "Is Laravel Rust production-ready? | Space Magic",
+    "description": "Laravel Rust is in public beta at version 0.1.4. What’s solid, what’s missing next to PHP Laravel, and when to ship with it today or wait for 1.0.",
+    "eyebrow": "Production readiness",
+    "h1": "Is Laravel Rust ready for production?",
+    "intro": "Short answer: for a new, small or medium app that your team controls, yes, with care. For a large app that leans on Laravel’s PHP packages, not yet. Here are the details, checked against the framework’s own documentation.",
+    "updated": "Checked against laravel-rust 0.1.4 on 3 December 2026.",
+    "blocks": [
         {
-          "value": "0.1.4",
-          "label": "the current version, in public beta since 1 December 2026"
+            "type": "stats",
+            "items": [
+                {
+                    "value": "0.1.4",
+                    "label": "the current version, in public beta since 1 December 2026"
+                },
+                {
+                    "value": "1.99",
+                    "label": "the oldest Rust version it supports"
+                },
+                {
+                    "value": "4",
+                    "label": "databases supported: PostgreSQL, MySQL, MariaDB and SQLite"
+                },
+                {
+                    "value": "69 MB",
+                    "label": "of memory this site uses in production, queue worker and HTTPS included"
+                }
+            ]
         },
         {
-          "value": "1.99",
-          "label": "the oldest Rust version it supports"
+            "type": "text",
+            "title": "What “beta” means here",
+            "body": [
+                "The documentation says it plainly: releases before 1.0 may include breaking changes to APIs and configuration.",
+                "You stay in control of when those changes land. Cargo treats a new minor version, such as 0.2, as incompatible, so an app that asks for `laravel-rust = \"0.1\"` keeps getting 0.1 fixes and never jumps to 0.2 by itself. Patch releases never require changes to your code, and each minor version gets its own section in the upgrade guide. Budget a little time for every minor upgrade and it’s manageable."
+            ]
         },
         {
-          "value": "4",
-          "label": "databases supported: PostgreSQL, MySQL, MariaDB and SQLite"
+            "type": "specs",
+            "title": "What’s already in the box",
+            "rows": [
+                ["Routing and requests", "Routes, middleware groups, typed validation, CSRF, rate limiting"],
+                [
+                    "Database",
+                    "Models, relationships, query builder, migrations, factories, seeding, pagination",
+                    "Column names and types are checked when you compile."
+                ],
+                ["Background work", "Queues with retries and batches, the scheduler, durable workflows"],
+                [
+                    "Users",
+                    "Sessions, policies, email verification, password resets",
+                    "Social login with Google, GitHub and Microsoft."
+                ],
+                ["Messages", "Mail, notifications, Slack and SMS"],
+                ["Real time", "Broadcasting and WebSockets"],
+                [
+                    "Search",
+                    "Full-text and semantic search on your models",
+                    "In the database, or Meilisearch, Typesense and Turbopuffer."
+                ],
+                [
+                    "Front end",
+                    "Inertia with React, Vue or Svelte, server-side rendering optional",
+                    "Plain server-rendered views use Jinja templates."
+                ],
+                [
+                    "Everything else",
+                    "Cache, Redis, file storage with S3, feature flags, HTTP client, logging and tracing, testing helpers"
+                ],
+                ["Hosting", "One compiled binary on any Linux server, or Laravel Cloud"]
+            ]
         },
         {
-          "value": "69 MB",
-          "label": "of memory this site uses in production, queue worker and HTTPS included"
+            "type": "specs",
+            "title": "What you won’t find yet",
+            "rows": [
+                [
+                    "Blade and Livewire",
+                    "Not available",
+                    "Views use Jinja syntax, and interactive pages are built with Inertia."
+                ],
+                ["Admin panels", "No Nova or Filament", "Admin screens are built like any other page."],
+                ["Dashboards", "No Horizon, Telescope or Pulse", "You get `queue:failed`, logs and tracing instead."],
+                ["Billing", "No Cashier", "Call your payment provider’s API with the HTTP client."],
+                [
+                    "API tokens",
+                    "No Sanctum or Passport",
+                    "You write a `RequestGuard`; the docs show a bearer-token guard in about 30 lines."
+                ],
+                [
+                    "Packages",
+                    "PHP packages don’t work",
+                    "Any Rust crate does, and Laravel Rust has its own package system, but the ecosystem is days old."
+                ],
+                [
+                    "Answers online",
+                    "Few tutorials and forum threads so far",
+                    "The bundled documentation is thorough, and the compiler catches a lot."
+                ]
+            ]
+        },
+        {
+            "type": "checklist",
+            "title": "Should you use it today?",
+            "columns": [
+                {
+                    "label": "Good fit now",
+                    "tone": "yes",
+                    "items": [
+                        "A new app, or a new service next to an existing one",
+                        "A team that can read Rust compiler errors, or wants to learn",
+                        "Hosting cost, speed or many open connections really matter",
+                        "You can pin a version and upgrade on your own schedule",
+                        "Inertia with React, Vue or Svelte suits your front end"
+                    ]
+                },
+                {
+                    "label": "Better to wait",
+                    "tone": "no",
+                    "items": [
+                        "The app depends on Nova, Filament, Livewire or Cashier",
+                        "You need years of API stability without upgrade work",
+                        "A tight deadline and nobody on the team knows Rust",
+                        "You need many ready-made third-party integrations"
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "text",
+            "title": "What we run on it",
+            "body": [
+                "This site is a Laravel Rust 0.1.4 app in production: the lessons, sign-up and login, a live queue with a worker, scheduled tasks and a nightly reset of the shared demo. It runs on a server with 1 GB of memory, and a full deploy takes under a minute."
+            ]
+        },
+        {
+            "type": "faq",
+            "items": [
+                {
+                    "q": "Is Laravel Rust production-ready?",
+                    "a": "It’s in public beta. The features are broad and the runtime is solid, so a new app with a team that can handle Rust can ship on it today. Expect breaking changes between minor versions until 1.0, and expect to build some things that PHP Laravel gets from packages."
+                },
+                {
+                    "q": "Is Laravel Rust official?",
+                    "a": "Yes. It’s built by the Laravel team, documented at laravel.com, and published on crates.io as `laravel-rust`."
+                },
+                {
+                    "q": "When will Laravel Rust 1.0 be released?",
+                    "a": "The documentation doesn’t give a date. Until then, pin the minor version you use and read the upgrade guide before moving to the next one."
+                },
+                {
+                    "q": "Can I use it with an existing Laravel PHP app?",
+                    "a": "Yes. The two can run side by side on the same database while you move one part at a time. The migration guide on this site walks through it."
+                }
+            ]
+        },
+        {
+            "type": "practice",
+            "quizzes": ["laravel-rust", "cloud"]
+        },
+        {
+            "type": "cta",
+            "title": "Weighing Laravel Rust for a real project?",
+            "body": "Space Magic built this site with Laravel Rust. We can help you decide whether it fits, build a first prototype, or plan a move from PHP.",
+            "label": "Talk to Space Magic",
+            "href": "https://spacemagic.dev/?utm_source=learn&utm_medium=guide&utm_campaign=production-ready"
         }
-      ]
-    },
-    {
-      "type": "text",
-      "title": "What “beta” means here",
-      "body": [
-        "The documentation says it plainly: releases before 1.0 may include breaking changes to APIs and configuration.",
-        "You stay in control of when those changes land. Cargo treats a new minor version, such as 0.2, as incompatible, so an app that asks for `laravel-rust = \"0.1\"` keeps getting 0.1 fixes and never jumps to 0.2 by itself. Patch releases never require changes to your code, and each minor version gets its own section in the upgrade guide. Budget a little time for every minor upgrade and it’s manageable."
-      ]
-    },
-    {
-      "type": "specs",
-      "title": "What’s already in the box",
-      "rows": [
-        [
-          "Routing and requests",
-          "Routes, middleware groups, typed validation, CSRF, rate limiting"
-        ],
-        [
-          "Database",
-          "Models, relationships, query builder, migrations, factories, seeding, pagination",
-          "Column names and types are checked when you compile."
-        ],
-        [
-          "Background work",
-          "Queues with retries and batches, the scheduler, durable workflows"
-        ],
-        [
-          "Users",
-          "Sessions, policies, email verification, password resets",
-          "Social login with Google, GitHub and Microsoft."
-        ],
-        [
-          "Messages",
-          "Mail, notifications, Slack and SMS"
-        ],
-        [
-          "Real time",
-          "Broadcasting and WebSockets"
-        ],
-        [
-          "Search",
-          "Full-text and semantic search on your models",
-          "In the database, or Meilisearch, Typesense and Turbopuffer."
-        ],
-        [
-          "Front end",
-          "Inertia with React, Vue or Svelte, server-side rendering optional",
-          "Plain server-rendered views use Jinja templates."
-        ],
-        [
-          "Everything else",
-          "Cache, Redis, file storage with S3, feature flags, HTTP client, logging and tracing, testing helpers"
-        ],
-        [
-          "Hosting",
-          "One compiled binary on any Linux server, or Laravel Cloud"
-        ]
-      ]
-    },
-    {
-      "type": "specs",
-      "title": "What you won’t find yet",
-      "rows": [
-        [
-          "Blade and Livewire",
-          "Not available",
-          "Views use Jinja syntax, and interactive pages are built with Inertia."
-        ],
-        [
-          "Admin panels",
-          "No Nova or Filament",
-          "Admin screens are built like any other page."
-        ],
-        [
-          "Dashboards",
-          "No Horizon, Telescope or Pulse",
-          "You get `queue:failed`, logs and tracing instead."
-        ],
-        [
-          "Billing",
-          "No Cashier",
-          "Call your payment provider’s API with the HTTP client."
-        ],
-        [
-          "API tokens",
-          "No Sanctum or Passport",
-          "You write a `RequestGuard`; the docs show a bearer-token guard in about 30 lines."
-        ],
-        [
-          "Packages",
-          "PHP packages don’t work",
-          "Any Rust crate does, and Laravel Rust has its own package system, but the ecosystem is days old."
-        ],
-        [
-          "Answers online",
-          "Few tutorials and forum threads so far",
-          "The bundled documentation is thorough, and the compiler catches a lot."
-        ]
-      ]
-    },
-    {
-      "type": "checklist",
-      "title": "Should you use it today?",
-      "columns": [
+    ],
+    "related": [
         {
-          "label": "Good fit now",
-          "tone": "yes",
-          "items": [
-            "A new app, or a new service next to an existing one",
-            "A team that can read Rust compiler errors, or wants to learn",
-            "Hosting cost, speed or many open connections really matter",
-            "You can pin a version and upgrade on your own schedule",
-            "Inertia with React, Vue or Svelte suits your front end"
-          ]
+            "href": "/learn/migrate-laravel-php-to-rust",
+            "label": "Migrating from Laravel PHP"
         },
         {
-          "label": "Better to wait",
-          "tone": "no",
-          "items": [
-            "The app depends on Nova, Filament, Livewire or Cashier",
-            "You need years of API stability without upgrade work",
-            "A tight deadline and nobody on the team knows Rust",
-            "You need many ready-made third-party integrations"
-          ]
+            "href": "/learn/infrastructure",
+            "label": "What it runs on"
+        },
+        {
+            "href": "/learn/cheat-sheet",
+            "label": "PHP vs Rust cheat sheet"
+        },
+        {
+            "href": "/learn/structure",
+            "label": "Start lesson 1"
         }
-      ]
-    },
-    {
-      "type": "text",
-      "title": "What we run on it",
-      "body": [
-        "This site is a Laravel Rust 0.1.4 app in production: the lessons, sign-up and login, a live queue with a worker, scheduled tasks and a nightly reset of the shared demo. It runs on a server with 1 GB of memory, and a full deploy takes under a minute."
-      ]
-    },
-    {
-      "type": "faq",
-      "items": [
-        {
-          "q": "Is Laravel Rust production-ready?",
-          "a": "It’s in public beta. The features are broad and the runtime is solid, so a new app with a team that can handle Rust can ship on it today. Expect breaking changes between minor versions until 1.0, and expect to build some things that PHP Laravel gets from packages."
-        },
-        {
-          "q": "Is Laravel Rust official?",
-          "a": "Yes. It’s built by the Laravel team, documented at laravel.com, and published on crates.io as `laravel-rust`."
-        },
-        {
-          "q": "When will Laravel Rust 1.0 be released?",
-          "a": "The documentation doesn’t give a date. Until then, pin the minor version you use and read the upgrade guide before moving to the next one."
-        },
-        {
-          "q": "Can I use it with an existing Laravel PHP app?",
-          "a": "Yes. The two can run side by side on the same database while you move one part at a time. The migration guide on this site walks through it."
-        }
-      ]
-    },
-    {
-      "type": "practice",
-      "quizzes": [
-        "laravel-rust",
-        "cloud"
-      ]
-    },
-    {
-      "type": "cta",
-      "title": "Weighing Laravel Rust for a real project?",
-      "body": "Space Magic built this site with Laravel Rust. We can help you decide whether it fits, build a first prototype, or plan a move from PHP.",
-      "label": "Talk to Space Magic",
-      "href": "https://spacemagic.dev/?utm_source=learn&utm_medium=guide&utm_campaign=production-ready"
-    }
-  ],
-  "related": [
-    {
-      "href": "/learn/migrate-laravel-php-to-rust",
-      "label": "Migrating from Laravel PHP"
-    },
-    {
-      "href": "/learn/infrastructure",
-      "label": "What it runs on"
-    },
-    {
-      "href": "/learn/cheat-sheet",
-      "label": "PHP vs Rust cheat sheet"
-    },
-    {
-      "href": "/learn/structure",
-      "label": "Start lesson 1"
-    }
-  ]
+    ]
 }

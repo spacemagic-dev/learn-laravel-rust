@@ -10,7 +10,8 @@
 /* Space Magic's design language: Poppins, deep-space blue-greys, the three-colour magic gradient, and a starry sky. */
 @theme {
     --font-sans:
-        'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+        'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji';
 
     /* Tailwind's zinc greys, retinted to Space Magic's blue-greys, so every surface, border and text colour follows. */
     --color-zinc-50: #f5f6fb;

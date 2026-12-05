@@ -224,8 +224,8 @@ export default function Home({ transcript }: { transcript: string }) {
                         <h2 className="text-lg font-semibold">Who made this</h2>
                         <p className="max-w-3xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                             Written by Vlad Balan, a full-stack engineer and architect shipping apps since 2010, and
-                            founder of Space Magic, the studio behind 50+ web and mobile projects since 2014. Every lesson is checked against the
-                            official docs for Laravel Rust 0.1.4.
+                            founder of Space Magic, the studio behind 50+ web and mobile projects since 2014. Every
+                            lesson is checked against the official docs for Laravel Rust 0.1.4.
                         </p>
                         <Link href="/about" className="text-sm font-semibold text-primary hover:underline">
                             About the author, and why you can trust this course →

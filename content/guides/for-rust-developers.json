@@ -1,165 +1,155 @@
 {
-  "path": "/learn/for-rust-developers",
-  "seoTitle": "Laravel Rust for Rust & Axum developers | Space Magic",
-  "description": "Know Rust and Axum? Laravel Rust is Axum and Tokio with batteries: an ORM on sqlx, migrations, queues, validation, auth and Inertia. Here’s what it adds.",
-  "eyebrow": "Guide for Rust developers",
-  "h1": "Laravel Rust for Rust and Axum developers",
-  "intro": "Laravel Rust is a full-stack web framework from the team behind PHP’s Laravel, built on Axum and Tokio. If you’ve assembled a stack from `axum`, `sqlx`, Tower middleware and a job crate yourself, this is the batteries-included version, with Laravel’s conventions deciding the structure.",
-  "updated": "Written for laravel-rust 0.1 (public beta, December 2026). Details may change before 1.0.",
-  "blocks": [
-    {
-      "type": "text",
-      "title": "What’s under the hood",
-      "body": [
-        "The HTTP layer is Axum on Tokio, and the database layer uses sqlx, with PostgreSQL, MySQL, MariaDB and SQLite. Everything is async; blocking work goes to Tokio’s blocking pool through `task::spawn_blocking`.",
-        "Your app is an ordinary Cargo project that compiles to one binary, with its migrations built in. The same binary serves HTTP and runs commands: `example-app queue:work`, `example-app migrate`, or your own `#[command]` functions."
-      ]
-    },
-    {
-      "type": "map",
-      "title": "Your usual stack, mapped",
-      "from": "Typical Axum stack",
-      "rows": [
-        [
-          "`axum::Router` and handlers",
-          "Route files in `src/routes`, with plain async handlers",
-          "Handlers are still async functions that return responses."
-        ],
-        [
-          "Extractors: `State`, `Path`, `Json`",
-          "Extractors: `Valid<T>`, `Params<T>`, `Authenticated<User>`, `Session`, and models bound from the URL"
-        ],
-        [
-          "`sqlx` queries and hand-written row structs",
-          "`#[model]` structs with typed queries; `db::query!` when SQL is clearer",
-          "A column typo such as `Post::voets` fails to compile."
-        ],
-        [
-          "`sqlx migrate`",
-          "Rust migrations in `database/migrations`, compiled into the binary",
-          "Forward-only: there’s no rollback command."
-        ],
-        [
-          "`validator` or `garde`",
-          "`#[laravel::input]` structs with `#[validate(...)]` rules",
-          "Every input must also say who may submit it, or it doesn’t compile."
-        ],
-        [
-          "Tower middleware",
-          "`#[middleware]` functions in named groups; Tower layers work too"
-        ],
-        [
-          "A job crate such as `apalis`",
-          "Queued jobs with retries, backoff, chains and batches, on the database, Redis or SQS"
-        ],
-        [
-          "`tower-sessions` and a hashing crate",
-          "Sessions, `Auth<User>`, bcrypt hashing and CSRF protection, built in"
-        ],
-        [
-          "A separate SPA and JSON API",
-          "Inertia: handlers render React pages directly, no API layer in between"
-        ],
-        [
-          "`clap` for a CLI",
-          "`#[command]` functions, run through the same binary"
-        ]
-      ]
-    },
-    {
-      "type": "compare",
-      "title": "The same handler, twice",
-      "left": {
-        "label": "Axum with sqlx",
-        "code": "async fn show(\n    State(pool): State<PgPool>,\n    Path(id): Path<i64>,\n) -> Result<Json<Post>, AppError> {\n    let post = sqlx::query_as::<_, Post>(\n        \"SELECT * FROM posts WHERE id = $1\",\n    )\n    .bind(id)\n    .fetch_optional(&pool)\n    .await?\n    .ok_or(AppError::NotFound)?;\n\n    Ok(Json(post))\n}"
-      },
-      "right": {
-        "label": "Laravel Rust",
-        "code": "// src/routes/web.rs\nroute.get(\"/posts/{post}\", posts::show);\n\n// src/http/handlers/posts.rs\npub async fn show(post: Post) -> Json<Post> {\n    Json(post)\n}"
-      },
-      "note": "Route model binding loads the post by its key and answers 404 by itself. The pool, the error type and the not-found response come with the framework."
-    },
-    {
-      "type": "text",
-      "title": "The trade-offs",
-      "body": [
-        "Much of the API is attribute macros: `#[model]`, `#[job]`, `#[laravel::input]`, `#[middleware]`. They save a lot of code, and you’ll read their docs more than their expansions.",
-        "Conventions decide where things go: routes in `src/routes`, handlers in `src/http/handlers`, one way to do queues. That’s the point if you want to stop assembling stacks, and a cost if you like choosing each piece.",
-        "It’s a public beta: version 0.1, needing Rust 1.99 or newer, with breaking changes possible before 1.0. The dependency tree is large, so cold builds take minutes; incremental builds during `laravel dev` take seconds."
-      ]
-    },
-    {
-      "type": "path",
-      "title": "Where to start",
-      "steps": [
+    "path": "/learn/for-rust-developers",
+    "seoTitle": "Laravel Rust for Rust & Axum developers | Space Magic",
+    "description": "Know Rust and Axum? Laravel Rust is Axum and Tokio with batteries: an ORM on sqlx, migrations, queues, validation, auth and Inertia. Here’s what it adds.",
+    "eyebrow": "Guide for Rust developers",
+    "h1": "Laravel Rust for Rust and Axum developers",
+    "intro": "Laravel Rust is a full-stack web framework from the team behind PHP’s Laravel, built on Axum and Tokio. If you’ve assembled a stack from `axum`, `sqlx`, Tower middleware and a job crate yourself, this is the batteries-included version, with Laravel’s conventions deciding the structure.",
+    "updated": "Written for laravel-rust 0.1 (public beta, December 2026). Details may change before 1.0.",
+    "blocks": [
         {
-          "href": "/learn/structure",
-          "title": "File structure",
-          "why": "See where Laravel’s conventions put everything, and how the `mod` tree holds it together."
+            "type": "text",
+            "title": "What’s under the hood",
+            "body": [
+                "The HTTP layer is Axum on Tokio, and the database layer uses sqlx, with PostgreSQL, MySQL, MariaDB and SQLite. Everything is async; blocking work goes to Tokio’s blocking pool through `task::spawn_blocking`.",
+                "Your app is an ordinary Cargo project that compiles to one binary, with its migrations built in. The same binary serves HTTP and runs commands: `example-app queue:work`, `example-app migrate`, or your own `#[command]` functions."
+            ]
         },
         {
-          "href": "/learn/journey",
-          "title": "A request’s journey",
-          "why": "The kernel, global middleware and middleware groups, step by step."
+            "type": "map",
+            "title": "Your usual stack, mapped",
+            "from": "Typical Axum stack",
+            "rows": [
+                [
+                    "`axum::Router` and handlers",
+                    "Route files in `src/routes`, with plain async handlers",
+                    "Handlers are still async functions that return responses."
+                ],
+                [
+                    "Extractors: `State`, `Path`, `Json`",
+                    "Extractors: `Valid<T>`, `Params<T>`, `Authenticated<User>`, `Session`, and models bound from the URL"
+                ],
+                [
+                    "`sqlx` queries and hand-written row structs",
+                    "`#[model]` structs with typed queries; `db::query!` when SQL is clearer",
+                    "A column typo such as `Post::voets` fails to compile."
+                ],
+                [
+                    "`sqlx migrate`",
+                    "Rust migrations in `database/migrations`, compiled into the binary",
+                    "Forward-only: there’s no rollback command."
+                ],
+                [
+                    "`validator` or `garde`",
+                    "`#[laravel::input]` structs with `#[validate(...)]` rules",
+                    "Every input must also say who may submit it, or it doesn’t compile."
+                ],
+                ["Tower middleware", "`#[middleware]` functions in named groups; Tower layers work too"],
+                [
+                    "A job crate such as `apalis`",
+                    "Queued jobs with retries, backoff, chains and batches, on the database, Redis or SQS"
+                ],
+                [
+                    "`tower-sessions` and a hashing crate",
+                    "Sessions, `Auth<User>`, bcrypt hashing and CSRF protection, built in"
+                ],
+                [
+                    "A separate SPA and JSON API",
+                    "Inertia: handlers render React pages directly, no API layer in between"
+                ],
+                ["`clap` for a CLI", "`#[command]` functions, run through the same binary"]
+            ]
         },
         {
-          "href": "/learn/models",
-          "title": "Models & database",
-          "why": "The ORM next to the SQL it sends, so you can judge it against hand-written sqlx."
+            "type": "compare",
+            "title": "The same handler, twice",
+            "left": {
+                "label": "Axum with sqlx",
+                "code": "async fn show(\n    State(pool): State<PgPool>,\n    Path(id): Path<i64>,\n) -> Result<Json<Post>, AppError> {\n    let post = sqlx::query_as::<_, Post>(\n        \"SELECT * FROM posts WHERE id = $1\",\n    )\n    .bind(id)\n    .fetch_optional(&pool)\n    .await?\n    .ok_or(AppError::NotFound)?;\n\n    Ok(Json(post))\n}"
+            },
+            "right": {
+                "label": "Laravel Rust",
+                "code": "// src/routes/web.rs\nroute.get(\"/posts/{post}\", posts::show);\n\n// src/http/handlers/posts.rs\npub async fn show(post: Post) -> Json<Post> {\n    Json(post)\n}"
+            },
+            "note": "Route model binding loads the post by its key and answers 404 by itself. The pool, the error type and the not-found response come with the framework."
         },
         {
-          "href": "/learn/jobs",
-          "title": "Background jobs",
-          "why": "A live queue board: retries, backoff and failed jobs on the database driver."
+            "type": "text",
+            "title": "The trade-offs",
+            "body": [
+                "Much of the API is attribute macros: `#[model]`, `#[job]`, `#[laravel::input]`, `#[middleware]`. They save a lot of code, and you’ll read their docs more than their expansions.",
+                "Conventions decide where things go: routes in `src/routes`, handlers in `src/http/handlers`, one way to do queues. That’s the point if you want to stop assembling stacks, and a cost if you like choosing each piece.",
+                "It’s a public beta: version 0.1, needing Rust 1.99 or newer, with breaking changes possible before 1.0. The dependency tree is large, so cold builds take minutes; incremental builds during `laravel dev` take seconds."
+            ]
+        },
+        {
+            "type": "path",
+            "title": "Where to start",
+            "steps": [
+                {
+                    "href": "/learn/structure",
+                    "title": "File structure",
+                    "why": "See where Laravel’s conventions put everything, and how the `mod` tree holds it together."
+                },
+                {
+                    "href": "/learn/journey",
+                    "title": "A request’s journey",
+                    "why": "The kernel, global middleware and middleware groups, step by step."
+                },
+                {
+                    "href": "/learn/models",
+                    "title": "Models & database",
+                    "why": "The ORM next to the SQL it sends, so you can judge it against hand-written sqlx."
+                },
+                {
+                    "href": "/learn/jobs",
+                    "title": "Background jobs",
+                    "why": "A live queue board: retries, backoff and failed jobs on the database driver."
+                }
+            ]
+        },
+        {
+            "type": "faq",
+            "items": [
+                {
+                    "q": "Is Laravel Rust built on Axum?",
+                    "a": "Yes. Its documentation describes it as built on Axum and Tokio, and its database layer uses sqlx."
+                },
+                {
+                    "q": "Can I still use my own crates and Tower layers?",
+                    "a": "Yes. It’s an ordinary Cargo project, so any crate works alongside it, and Tower layers can be added as middleware."
+                },
+                {
+                    "q": "Is it ready for production?",
+                    "a": "It’s a public beta, version 0.1. Laravel plans to call it stable after about six to eight weeks of feedback, and APIs may change before 1.0."
+                },
+                {
+                    "q": "Do I need to know PHP’s Laravel?",
+                    "a": "No. The names come from Laravel (routes, models, migrations, queues), which helps if you know it, but every lesson here explains the Rust side on its own."
+                }
+            ]
+        },
+        {
+            "type": "practice",
+            "quizzes": ["laravel-rust", "rust", "cloud"]
         }
-      ]
-    },
-    {
-      "type": "faq",
-      "items": [
+    ],
+    "related": [
         {
-          "q": "Is Laravel Rust built on Axum?",
-          "a": "Yes. Its documentation describes it as built on Axum and Tokio, and its database layer uses sqlx."
+            "href": "/learn/for-javascript-developers",
+            "label": "For JavaScript developers"
         },
         {
-          "q": "Can I still use my own crates and Tower layers?",
-          "a": "Yes. It’s an ordinary Cargo project, so any crate works alongside it, and Tower layers can be added as middleware."
+            "href": "/learn/for-python-developers",
+            "label": "For Python developers"
         },
         {
-          "q": "Is it ready for production?",
-          "a": "It’s a public beta, version 0.1. Laravel plans to call it stable after about six to eight weeks of feedback, and APIs may change before 1.0."
+            "href": "/learn/cheat-sheet",
+            "label": "PHP vs Rust cheat sheet"
         },
         {
-          "q": "Do I need to know PHP’s Laravel?",
-          "a": "No. The names come from Laravel (routes, models, migrations, queues), which helps if you know it, but every lesson here explains the Rust side on its own."
+            "href": "/learn/glossary",
+            "label": "Glossary"
         }
-      ]
-    },
-    {
-      "type": "practice",
-      "quizzes": [
-        "laravel-rust",
-        "rust",
-        "cloud"
-      ]
-    }
-  ],
-  "related": [
-    {
-      "href": "/learn/for-javascript-developers",
-      "label": "For JavaScript developers"
-    },
-    {
-      "href": "/learn/for-python-developers",
-      "label": "For Python developers"
-    },
-    {
-      "href": "/learn/cheat-sheet",
-      "label": "PHP vs Rust cheat sheet"
-    },
-    {
-      "href": "/learn/glossary",
-      "label": "Glossary"
-    }
-  ]
+    ]
 }

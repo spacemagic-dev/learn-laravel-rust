@@ -1,149 +1,149 @@
 {
-  "path": "/about",
-  "seoTitle": "About Learn Laravel Rust: who made it and why you can trust it | Space Magic",
-  "description": "Learn Laravel Rust is written by Vlad Balan, a full-stack engineer and architect shipping apps since 2010 and founder of Space Magic, a software studio founded in 2014. Who we are, and how every lesson is checked.",
-  "eyebrow": "About",
-  "h1": "Who’s behind this course",
-  "intro": "Learn Laravel Rust is made by Space Magic, a software studio that has been building web and mobile apps since 2014. It’s written by our founder, Vlad Balan, a full-stack engineer and architect who has been shipping apps since 2010. We are obsessed with building cool things that are also useful. It’s who we are, it’s in our DNA.",
-  "updated": "Last updated on 5 December 2026.",
-  "blocks": [
-    {
-      "type": "stats",
-      "items": [
+    "path": "/about",
+    "seoTitle": "About Learn Laravel Rust: who made it and why you can trust it | Space Magic",
+    "description": "Learn Laravel Rust is written by Vlad Balan, a full-stack engineer and architect shipping apps since 2010 and founder of Space Magic, a software studio founded in 2014. Who we are, and how every lesson is checked.",
+    "eyebrow": "About",
+    "h1": "Who’s behind this course",
+    "intro": "Learn Laravel Rust is made by Space Magic, a software studio that has been building web and mobile apps since 2014. It’s written by our founder, Vlad Balan, a full-stack engineer and architect who has been shipping apps since 2010. We are obsessed with building cool things that are also useful. It’s who we are, it’s in our DNA.",
+    "updated": "Last updated on 5 December 2026.",
+    "blocks": [
         {
-          "value": "2014",
-          "label": "Space Magic founded"
+            "type": "stats",
+            "items": [
+                {
+                    "value": "2014",
+                    "label": "Space Magic founded"
+                },
+                {
+                    "value": "50+",
+                    "label": "projects shipped for clients"
+                },
+                {
+                    "value": "16 years",
+                    "label": "Vlad has been building for the web"
+                },
+                {
+                    "value": "0.1.4",
+                    "label": "the Laravel Rust version every page is checked against"
+                }
+            ]
         },
         {
-          "value": "50+",
-          "label": "projects shipped for clients"
+            "type": "people",
+            "title": "The author",
+            "items": [
+                {
+                    "name": "Vlad Balan",
+                    "role": "Founder & CEO, Space Magic",
+                    "note": "Wrote and built this course",
+                    "image": "/team/vlad.webp",
+                    "since": 2010,
+                    "bio": "Full-stack engineer since 2010. Founded Space Magic in 2014 and has built web and mobile products for clients ever since, with Node.js, Meteor, React, Flutter, and FastAPI on recent projects. Also built Răgaz, RoomTube, the CosMoS CMS, LeetTrivia, and the app this course runs in. His career started in PHP, which is how he met Laravel in the first place.",
+                    "skills": [
+                        "Google Cloud",
+                        "Azure",
+                        "Node.js",
+                        "Meteor",
+                        "React",
+                        "Laravel",
+                        "Flutter",
+                        "Python",
+                        "FastAPI",
+                        "PostgreSQL",
+                        "MongoDB"
+                    ],
+                    "links": [
+                        {
+                            "label": "LinkedIn",
+                            "href": "https://www.linkedin.com/in/vladbalan-dev/"
+                        }
+                    ]
+                }
+            ]
         },
         {
-          "value": "16 years",
-          "label": "Vlad has been building for the web"
+            "type": "steps",
+            "title": "Why you can trust this course",
+            "items": [
+                {
+                    "title": "Everything you see runs",
+                    "body": "The lessons live inside a working Laravel Rust app. Code, files and database tables are read live from the project, not pasted in, so they can’t drift away from what actually compiles."
+                },
+                {
+                    "title": "Checked against the official docs",
+                    "body": "Every lesson and guide is checked against the documentation that ships with `laravel-rust` 0.1.4, and each guide says when it was last checked. Where the framework is missing something, we say so."
+                },
+                {
+                    "title": "Measured, not claimed",
+                    "body": "Numbers like 69 MB of memory come from the production server this site runs on. The “What it runs on” guide shows how each one was measured."
+                },
+                {
+                    "title": "Written from the PHP side",
+                    "body": "Vlad’s career started in PHP, with CodeIgniter and then Laravel, before a decade of Node.js and Python. So every idea is mapped to the Laravel you already know, compiler errors included."
+                },
+                {
+                    "title": "Honest about the beta",
+                    "body": "Laravel Rust is pre-1.0 and can still change. The production-readiness guide lists what’s solid, what’s missing, and when it’s better to wait."
+                },
+                {
+                    "title": "Independent",
+                    "body": "Space Magic isn’t affiliated with Laravel. We built this course because we wanted it to exist, and we use what we learn here in our client work."
+                }
+            ]
         },
         {
-          "value": "0.1.4",
-          "label": "the Laravel Rust version every page is checked against"
+            "type": "text",
+            "title": "About Space Magic",
+            "body": [
+                "Space Magic is a software studio founded in 2014. Our first project, City Alert, won the “Best look and feel” prize at DevHacks 2015.",
+                "Since then we’ve shipped more than 50 projects for clients around the world, in healthcare, agriculture, marketing & media, legal and non-profit work. We build web apps, mobile apps and AI tools, mostly with Node.js, Python, React and Flutter, and now with Laravel Rust."
+            ]
+        },
+        {
+            "type": "faq",
+            "items": [
+                {
+                    "q": "Is this an official Laravel course?",
+                    "a": "No. It’s an independent course by Space Magic. It follows the official Laravel Rust documentation and links to it, but Laravel didn’t write or review it."
+                },
+                {
+                    "q": "Is it free?",
+                    "a": "Yes. The lessons and guides are free and need no sign-up."
+                },
+                {
+                    "q": "Can I see the code?",
+                    "a": "Yes. The whole app the course runs in is on GitHub at github.com/spacemagic-dev/learn-laravel-rust. The code is MIT licensed, so you can use it in your own projects. The lessons themselves are CC BY-NC 4.0."
+                },
+                {
+                    "q": "I found a mistake. How do I report it?",
+                    "a": "Please tell us through the contact form on spacemagic.dev. We fix mistakes as soon as we can, and each guide shows the date it was last checked."
+                },
+                {
+                    "q": "Which version does the course cover?",
+                    "a": "Laravel Rust 0.1.4, the first public beta, released on 1 December 2026. We update the pages when new releases change something they teach."
+                }
+            ]
+        },
+        {
+            "type": "cta",
+            "title": "Working on a Laravel Rust project?",
+            "body": "Space Magic builds with Laravel Rust, Node.js and Python. We can help you plan a new app, review an existing one, or move from Laravel PHP. We are comfortable with GCP, Azure, AWS and other cloud providers.",
+            "label": "Talk to Space Magic",
+            "href": "https://spacemagic.dev/contact/?utm_source=learn&utm_medium=guide&utm_campaign=about"
         }
-      ]
-    },
-    {
-      "type": "people",
-      "title": "The author",
-      "items": [
+    ],
+    "related": [
         {
-          "name": "Vlad Balan",
-          "role": "Founder & CEO, Space Magic",
-          "note": "Wrote and built this course",
-          "image": "/team/vlad.webp",
-          "since": 2010,
-          "bio": "Full-stack engineer since 2010. Founded Space Magic in 2014 and has built web and mobile products for clients ever since, with Node.js, Meteor, React, Flutter, and FastAPI on recent projects. Also built Răgaz, RoomTube, the CosMoS CMS, LeetTrivia, and the app this course runs in. His career started in PHP, which is how he met Laravel in the first place.",
-          "skills": [
-            "Google Cloud",
-            "Azure",
-            "Node.js",
-            "Meteor",
-            "React",
-            "Laravel",
-            "Flutter",
-            "Python",
-            "FastAPI",
-            "PostgreSQL",
-            "MongoDB"
-          ],
-          "links": [
-            {
-              "label": "LinkedIn",
-              "href": "https://www.linkedin.com/in/vladbalan-dev/"
-            }
-          ]
+            "href": "/learn/is-laravel-rust-production-ready",
+            "label": "Is it production-ready?"
+        },
+        {
+            "href": "/learn/infrastructure",
+            "label": "What it runs on"
+        },
+        {
+            "href": "/learn/structure",
+            "label": "Start with lesson 1"
         }
-      ]
-    },
-    {
-      "type": "steps",
-      "title": "Why you can trust this course",
-      "items": [
-        {
-          "title": "Everything you see runs",
-          "body": "The lessons live inside a working Laravel Rust app. Code, files and database tables are read live from the project, not pasted in, so they can’t drift away from what actually compiles."
-        },
-        {
-          "title": "Checked against the official docs",
-          "body": "Every lesson and guide is checked against the documentation that ships with `laravel-rust` 0.1.4, and each guide says when it was last checked. Where the framework is missing something, we say so."
-        },
-        {
-          "title": "Measured, not claimed",
-          "body": "Numbers like 69 MB of memory come from the production server this site runs on. The “What it runs on” guide shows how each one was measured."
-        },
-        {
-          "title": "Written from the PHP side",
-          "body": "Vlad’s career started in PHP, with CodeIgniter and then Laravel, before a decade of Node.js and Python. So every idea is mapped to the Laravel you already know, compiler errors included."
-        },
-        {
-          "title": "Honest about the beta",
-          "body": "Laravel Rust is pre-1.0 and can still change. The production-readiness guide lists what’s solid, what’s missing, and when it’s better to wait."
-        },
-        {
-          "title": "Independent",
-          "body": "Space Magic isn’t affiliated with Laravel. We built this course because we wanted it to exist, and we use what we learn here in our client work."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "title": "About Space Magic",
-      "body": [
-        "Space Magic is a software studio founded in 2014. Our first project, City Alert, won the “Best look and feel” prize at DevHacks 2015.",
-        "Since then we’ve shipped more than 50 projects for clients around the world, in healthcare, agriculture, marketing & media, legal and non-profit work. We build web apps, mobile apps and AI tools, mostly with Node.js, Python, React and Flutter, and now with Laravel Rust."
-      ]
-    },
-    {
-      "type": "faq",
-      "items": [
-        {
-          "q": "Is this an official Laravel course?",
-          "a": "No. It’s an independent course by Space Magic. It follows the official Laravel Rust documentation and links to it, but Laravel didn’t write or review it."
-        },
-        {
-          "q": "Is it free?",
-          "a": "Yes. The lessons and guides are free and need no sign-up."
-        },
-        {
-          "q": "Can I see the code?",
-          "a": "Yes. The whole app the course runs in is on GitHub at github.com/spacemagic-dev/learn-laravel-rust. The code is MIT licensed, so you can use it in your own projects. The lessons themselves are CC BY-NC 4.0."
-        },
-        {
-          "q": "I found a mistake. How do I report it?",
-          "a": "Please tell us through the contact form on spacemagic.dev. We fix mistakes as soon as we can, and each guide shows the date it was last checked."
-        },
-        {
-          "q": "Which version does the course cover?",
-          "a": "Laravel Rust 0.1.4, the first public beta, released on 1 December 2026. We update the pages when new releases change something they teach."
-        }
-      ]
-    },
-    {
-      "type": "cta",
-      "title": "Working on a Laravel Rust project?",
-      "body": "Space Magic builds with Laravel Rust, Node.js and Python. We can help you plan a new app, review an existing one, or move from Laravel PHP. We are comfortable with GCP, Azure, AWS and other cloud providers.",
-      "label": "Talk to Space Magic",
-      "href": "https://spacemagic.dev/contact/?utm_source=learn&utm_medium=guide&utm_campaign=about"
-    }
-  ],
-  "related": [
-    {
-      "href": "/learn/is-laravel-rust-production-ready",
-      "label": "Is it production-ready?"
-    },
-    {
-      "href": "/learn/infrastructure",
-      "label": "What it runs on"
-    },
-    {
-      "href": "/learn/structure",
-      "label": "Start with lesson 1"
-    }
-  ]
+    ]
 }
