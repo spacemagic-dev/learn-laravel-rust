@@ -1,0 +1,126 @@
+{#- The page's text as plain HTML, for crawlers that don't run JavaScript (most AI crawlers).
+    It comes from the same data as the React page, and the script after it removes it in browsers,
+    so visitors only ever see the React version. -#}
+{%- set content = readable(page.url) -%}
+{%- if content %}
+<article id="readable" class="mx-auto max-w-3xl px-6 py-10 text-sm leading-relaxed">
+    {%- if content.guide %}
+    {%- set guide = content.guide %}
+    <p>{{ guide.eyebrow }}</p>
+    <h1>{{ guide.h1 }}</h1>
+    <p>{{ guide.intro|replace("`", "") }}</p>
+    <p>{{ guide.updated }}</p>
+
+    {%- for block in guide.blocks %}
+    <section>
+        {%- if block.title %}<h2>{{ block.title }}</h2>{% endif %}
+
+        {%- if block.type == "text" %}
+        {%- for paragraph in block.body %}<p>{{ paragraph|replace("`", "") }}</p>{% endfor %}
+
+        {%- elif block.type == "stats" %}
+        <ul>{% for item in block.items %}<li>{{ item.value }}: {{ item.label }}</li>{% endfor %}</ul>
+
+        {%- elif block.type == "map" %}
+        <table>
+            <tr><th>{{ block.from }}</th><th>Laravel Rust</th><th>Note</th></tr>
+            {%- for row in block.rows %}
+            <tr>{% for cell in row %}<td>{{ cell|replace("`", "") }}</td>{% endfor %}</tr>
+            {%- endfor %}
+        </table>
+
+        {%- elif block.type == "specs" %}
+        <table>
+            {%- for row in block.rows %}
+            <tr>{% for cell in row %}<td>{{ cell|replace("`", "") }}</td>{% endfor %}</tr>
+            {%- endfor %}
+        </table>
+
+        {%- elif block.type == "cheats" %}
+        <table>
+            <tr><th>Task</th><th>Laravel PHP</th><th>Laravel Rust</th></tr>
+            {%- for row in block.rows %}
+            <tr><td>{{ row.task }}</td><td><code>{{ row.php }}</code></td><td><code>{{ row.rust }}</code></td></tr>
+            {%- endfor %}
+        </table>
+
+        {%- elif block.type == "compare" %}
+        {%- for side in [block.left, block.right] %}
+        <h3>{{ side.label }}</h3>
+        <pre><code>{{ side.code }}</code></pre>
+        {%- endfor %}
+        {%- if block.note %}<p>{{ block.note|replace("`", "") }}</p>{% endif %}
+
+        {%- elif block.type == "terms" %}
+        <dl>
+            {%- for item in block.items %}
+            <dt>{{ item.term }}</dt>
+            <dd>{{ item.definition|replace("`", "") }}{% if item.php %} In PHP Laravel: {{ item.php|replace("`", "") }}{% endif %}</dd>
+            {%- endfor %}
+        </dl>
+
+        {%- elif block.type == "path" %}
+        <ol>{% for step in block.steps %}<li><a href="{{ step.href }}">{{ step.title }}</a>: {{ step.why|replace("`", "") }}</li>{% endfor %}</ol>
+
+        {%- elif block.type == "checklist" %}
+        {%- for column in block.columns %}
+        <h3>{{ column.label }}</h3>
+        <ul>{% for item in column.items %}<li>{{ item|replace("`", "") }}</li>{% endfor %}</ul>
+        {%- endfor %}
+
+        {%- elif block.type == "steps" %}
+        <ol>{% for item in block.items %}<li><strong>{{ item.title }}.</strong> {{ item.body|replace("`", "") }}</li>{% endfor %}</ol>
+
+        {%- elif block.type == "faq" %}
+        {%- if not block.title %}<h2>Questions</h2>{% endif %}
+        {%- for item in block.items %}
+        <h3>{{ item.q|replace("`", "") }}</h3>
+        <p>{{ item.a|replace("`", "") }}</p>
+        {%- endfor %}
+
+        {%- elif block.type == "people" %}
+        {%- for person in block.items %}
+        <h3>{{ person.name }}</h3>
+        <p>{{ person.role }}, building software since {{ person.since }}.</p>
+        <p>{{ person.bio }}</p>
+        {%- if person.skills %}<p>Expertise: {{ person.skills|join(", ") }}.</p>{% endif %}
+        {%- for link in person.links %}<p><a href="{{ link.href }}">{{ link.label }}</a></p>{% endfor %}
+        {%- endfor %}
+
+        {%- elif block.type == "practice" %}
+        <p>{{ block.body or "Free multiple-choice quizzes on LeetTrivia, each answer with an explanation." }}</p>
+        <ul>{% for quiz in block.quizzes %}<li><a href="https://leettrivia.com/learn/{{ quiz }}/">{{ content.quiz_names[quiz] }} quiz on LeetTrivia</a></li>{% endfor %}</ul>
+
+        {%- elif block.type == "cta" %}
+        <p>{{ block.body }}</p>
+        <p><a href="{{ block.href }}">{{ block.label }}</a></p>
+        {%- endif %}
+    </section>
+    {%- endfor %}
+
+    {%- if guide.related %}
+    <nav><h2>Related</h2><ul>{% for link in guide.related %}<li><a href="{{ link.href }}">{{ link.label }}</a></li>{% endfor %}</ul></nav>
+    {%- endif %}
+
+    {%- else %}
+    <h1>{{ content.h1 }}</h1>
+    <p>{{ content.intro }}</p>
+    {%- if content.transcript %}
+    <h2>Video: follow one request through Laravel Rust</h2>
+    <p>{{ content.transcript }}</p>
+    {%- endif %}
+    <nav>
+        <h2>Lessons and guides</h2>
+        <ul>{% for link in content.links %}<li><a href="{{ link.href }}">{{ link.label }}</a>: {{ link.text }}</li>{% endfor %}</ul>
+    </nav>
+    {%- if content.quizzes %}
+    <nav>
+        <h2>Practice quizzes</h2>
+        <p>Free multiple-choice quizzes on LeetTrivia, with an explanation for every answer.</p>
+        <ul>{% for quiz in content.quizzes %}<li><a href="{{ quiz.href }}">{{ quiz.label }}</a>: {{ quiz.text }}</li>{% endfor %}</ul>
+    </nav>
+    {%- endif %}
+    {%- endif %}
+</article>
+<script>document.getElementById('readable').remove()</script>
+{%- endif %}

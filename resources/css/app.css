@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+@source '../js';
+@source '../views';
+
+@source not '../../src';
+@source not '../../storage';
+@source not '../../target';
+
+/* Space Magic's design language: Poppins, deep-space blue-greys, the three-colour magic gradient, and a starry sky. */
+@theme {
+    --font-sans:
+        'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+
+    /* Tailwind's zinc greys, retinted to Space Magic's blue-greys, so every surface, border and text colour follows. */
+    --color-zinc-50: #f5f6fb;
+    --color-zinc-100: #eef0f7;
+    --color-zinc-200: #dfe2ec;
+    --color-zinc-300: #c5cada;
+    --color-zinc-400: #9aa8b4;
+    --color-zinc-500: #7d8a97;
+    --color-zinc-600: #5a6178;
+    --color-zinc-700: #2a3b49;
+    --color-zinc-800: #132532;
+    --color-zinc-900: #0c1923;
+    --color-zinc-950: #050f18;
+
+    --color-ink: #14172a;
+}
+
+/* The accent and focus colours differ by theme, so utilities read them from these variables. */
+@theme inline {
+    --color-primary: var(--sm-primary);
+}
+
+:root {
+    color-scheme: light dark;
+    --sm-primary: #3a5fd0;
+    --sm-focus: #2449a8;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --sm-primary: #6b8cff;
+        --sm-focus: #7aa2ff;
+    }
+}
+
+/* The magic gradient: Space Magic's three colours, for primary actions and highlights. */
+@utility bg-magic {
+    background-image: linear-gradient(135deg, #24cdff 0%, #245fff 50%, #5624ff 100%);
+}
+
+/* The sky behind every page: soft blue and teal glows, with faint stars in the dark theme. */
+@utility bg-sky {
+    background-color: #f5f6fb;
+    background-image:
+        radial-gradient(1200px 700px at 0% 0%, rgba(46, 96, 214, 0.1), transparent 70%),
+        radial-gradient(900px 700px at 100% 35%, rgba(18, 150, 150, 0.07), transparent 70%);
+    background-attachment: fixed;
+
+    @media (prefers-color-scheme: dark) {
+        background-color: #050f18;
+        background-image:
+            radial-gradient(1px 1px at 23px 41px, rgba(255, 255, 255, 0.3) 50%, transparent 52%),
+            radial-gradient(1px 1px at 131px 97px, rgba(255, 255, 255, 0.22) 50%, transparent 52%),
+            radial-gradient(1px 1px at 77px 163px, rgba(255, 255, 255, 0.18) 50%, transparent 52%),
+            radial-gradient(1200px 700px at 0% 0%, rgba(46, 96, 214, 0.2), transparent 70%),
+            radial-gradient(900px 700px at 100% 35%, rgba(18, 150, 150, 0.1), transparent 70%);
+        background-size:
+            190px 190px,
+            230px 230px,
+            170px 170px,
+            100% 100%,
+            100% 100%;
+    }
+}
+
+@layer base {
+    body {
+        -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--sm-focus);
+        outline-offset: 2px;
+    }
+}

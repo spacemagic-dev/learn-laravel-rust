@@ -1,0 +1,385 @@
+{
+  "path": "/learn/cheat-sheet",
+  "seoTitle": "Laravel PHP vs Laravel Rust cheat sheet | Space Magic",
+  "description": "Everyday Laravel tasks in PHP and in Laravel Rust, side by side: routes, controllers, validation, Eloquent vs Rust models, queues, middleware, auth and the CLI.",
+  "eyebrow": "Cheat sheet",
+  "h1": "Laravel PHP vs Laravel Rust, side by side",
+  "intro": "The same everyday tasks in both frameworks. Laravel Rust keeps Laravel’s names and ideas, so most rows read like a translation. Each section links to the lesson that shows it working in a real app.",
+  "updated": "Written for laravel-rust 0.1 (public beta, December 2026). Details may change before 1.0.",
+  "blocks": [
+    {
+      "type": "cheats",
+      "title": "Routing",
+      "lesson": "/learn/journey",
+      "rows": [
+        {
+          "task": "A GET route",
+          "php": "Route::get('/posts', [PostController::class, 'index']);",
+          "rust": "route.get(\"/posts\", posts::index);"
+        },
+        {
+          "task": "A POST route",
+          "php": "Route::post('/posts', [PostController::class, 'store']);",
+          "rust": "route.post(\"/posts\", posts::store);"
+        },
+        {
+          "task": "Route model binding",
+          "php": "Route::get('/posts/{post}', [PostController::class, 'show']);\npublic function show(Post $post)",
+          "rust": "route.get(\"/posts/{post}\", posts::show);\npub async fn show(post: Post) -> Page"
+        },
+        {
+          "task": "Signed-in users only",
+          "php": "Route::middleware('auth')->group(function () {\n    // ...\n});",
+          "rust": "route.middleware(Authenticate).group(|route| {\n    // ...\n});"
+        },
+        {
+          "task": "API routes",
+          "php": "routes/api.php   // URLs start with /api",
+          "rust": "src/routes/api.rs   // URLs start with /api"
+        },
+        {
+          "task": "List all routes",
+          "php": "php artisan route:list",
+          "rust": "laravel route:list"
+        }
+      ]
+    },
+    {
+      "type": "cheats",
+      "title": "Responses",
+      "lesson": "/learn/journey",
+      "rows": [
+        {
+          "task": "Render an Inertia page",
+          "php": "return Inertia::render('Welcome', ['version' => $version]);",
+          "rust": "inertia::render(\"Welcome\", props! { version => version })"
+        },
+        {
+          "task": "Return JSON",
+          "php": "return response()->json(['ok' => true]);",
+          "rust": "Json(json!({ \"ok\": true }))"
+        },
+        {
+          "task": "Redirect",
+          "php": "return redirect('/notes');",
+          "rust": "Redirect::to(\"/notes\")"
+        },
+        {
+          "task": "Redirect back",
+          "php": "return back();",
+          "rust": "Redirect::back()"
+        },
+        {
+          "task": "Not found",
+          "php": "abort(404);",
+          "rust": "laravel::abort!(404);"
+        },
+        {
+          "task": "Flash a message",
+          "php": "return back()->with('status', 'Saved');",
+          "rust": "inertia::flash(\"status\", \"Saved\")?;"
+        }
+      ]
+    },
+    {
+      "type": "cheats",
+      "title": "Validation",
+      "lesson": "/learn/forms",
+      "rows": [
+        {
+          "task": "Rules",
+          "php": "$request->validate(['email' => 'required|email|unique:users']);",
+          "rust": "#[laravel::input]\n#[validate(anyone)]\npub struct SignUp {\n    #[validate(required, email, unique(User::email))]\n    email: String,\n}"
+        },
+        {
+          "task": "Validated input",
+          "php": "public function store(SignUpRequest $request)\n{\n    $data = $request->validated();\n}",
+          "rust": "pub async fn store(Valid(form): Valid<SignUp>) -> laravel::Result<Redirect>"
+        },
+        {
+          "task": "Mass assignment",
+          "php": "protected $fillable = ['name', 'email'];",
+          "rust": "#[laravel::input(fills = User)]"
+        },
+        {
+          "task": "Confirmed password",
+          "php": "'password' => 'required|min:8|confirmed'",
+          "rust": "#[validate(required, password, confirmed)]\npassword: Password,"
+        }
+      ]
+    },
+    {
+      "type": "cheats",
+      "title": "Models and queries",
+      "lesson": "/learn/models",
+      "rows": [
+        {
+          "task": "Define a model",
+          "php": "class Post extends Model {}",
+          "rust": "#[model]\npub struct Post {\n    pub id: i64,\n    pub title: String,\n    pub votes: i64,\n}"
+        },
+        {
+          "task": "Every row",
+          "php": "Post::all();",
+          "rust": "Post::all().await?"
+        },
+        {
+          "task": "Find by key",
+          "php": "Post::find(1);",
+          "rust": "Post::find(1).await?   // Option<Post>"
+        },
+        {
+          "task": "Find or 404",
+          "php": "Post::findOrFail($id);",
+          "rust": "Post::find_or_fail(id).await?"
+        },
+        {
+          "task": "Filter and sort",
+          "php": "Post::where('votes', '>', 100)->orderByDesc('id')->get();",
+          "rust": "Post::query()\n    .filter(Post::votes.gt(100))\n    .order_by(Post::id.desc())\n    .get()\n    .await?"
+        },
+        {
+          "task": "Count",
+          "php": "Post::count();",
+          "rust": "Post::query().count().await?"
+        },
+        {
+          "task": "Create",
+          "php": "Post::create(['title' => 'Hello']);",
+          "rust": "create!(Post { title: \"Hello\" }).await?"
+        },
+        {
+          "task": "Update",
+          "php": "$post->update(['title' => 'Hi']);",
+          "rust": "update!(post { title: \"Hi\" }).await?"
+        },
+        {
+          "task": "Delete",
+          "php": "$post->delete();",
+          "rust": "post.delete().await?"
+        },
+        {
+          "task": "Raw SQL",
+          "php": "DB::select('select * from users where id = ?', [$id]);",
+          "rust": "db::query!(\"SELECT * FROM users WHERE id = {id}\").select().await?"
+        }
+      ]
+    },
+    {
+      "type": "cheats",
+      "title": "Migrations and seeding",
+      "lesson": "/learn/models",
+      "rows": [
+        {
+          "task": "New migration",
+          "php": "php artisan make:migration create_posts_table",
+          "rust": "laravel make:migration create_posts_table"
+        },
+        {
+          "task": "Create a table",
+          "php": "Schema::create('posts', function (Blueprint $table) {\n    $table->id();\n    $table->string('title');\n    $table->timestamps();\n});",
+          "rust": "tx.schema()\n    .create(\"posts\", |table| {\n        table.id();\n        table.string(\"title\");\n        table.timestamps();\n    })\n    .await"
+        },
+        {
+          "task": "Run migrations",
+          "php": "php artisan migrate",
+          "rust": "laravel migrate"
+        },
+        {
+          "task": "Undo a migration",
+          "php": "php artisan migrate:rollback",
+          "rust": "// none: migrations only go forward,\n// so write a new one that undoes it"
+        },
+        {
+          "task": "Seed",
+          "php": "php artisan db:seed",
+          "rust": "laravel db:seed"
+        }
+      ]
+    },
+    {
+      "type": "cheats",
+      "title": "Queues and jobs",
+      "lesson": "/learn/jobs",
+      "rows": [
+        {
+          "task": "Define a job",
+          "php": "class SendInvoice implements ShouldQueue\n{\n    public function handle(): void\n    {\n        // ...\n    }\n}",
+          "rust": "#[derive(Queueable)]\npub struct SendInvoice {\n    pub order_id: i64,\n}\n\n#[job]\nimpl SendInvoice {\n    async fn handle(self) -> laravel::Result<()> {\n        Ok(())\n    }\n}"
+        },
+        {
+          "task": "Retries and backoff",
+          "php": "public $tries = 3;\npublic $backoff = 10;",
+          "rust": "#[job(tries = 3, backoff = 10.seconds())]"
+        },
+        {
+          "task": "Dispatch",
+          "php": "SendInvoice::dispatch($orderId);",
+          "rust": "SendInvoice { order_id }.dispatch().await?"
+        },
+        {
+          "task": "Dispatch later",
+          "php": "->delay(now()->addMinutes(10))",
+          "rust": ".delay(10.minutes())"
+        },
+        {
+          "task": "Run a worker",
+          "php": "php artisan queue:work",
+          "rust": "laravel queue:work"
+        },
+        {
+          "task": "Failed jobs",
+          "php": "php artisan queue:failed\nphp artisan queue:retry all",
+          "rust": "laravel queue:failed\nlaravel queue:retry all"
+        }
+      ]
+    },
+    {
+      "type": "cheats",
+      "title": "Middleware",
+      "lesson": "/learn/journey",
+      "rows": [
+        {
+          "task": "Write one",
+          "php": "public function handle(Request $request, Closure $next)\n{\n    return $next($request);\n}",
+          "rust": "#[middleware]\npub async fn log(request: Request, next: Next) -> Response {\n    next.run(request).await\n}"
+        },
+        {
+          "task": "Add it to every page",
+          "php": "$middleware->web(append: [Log::class]);   // bootstrap/app.php",
+          "rust": "middleware.web(|web| { web.append(log); });   // src/app.rs"
+        }
+      ]
+    },
+    {
+      "type": "cheats",
+      "title": "Authentication",
+      "lesson": "/learn/auth",
+      "rows": [
+        {
+          "task": "Log in",
+          "php": "Auth::attempt($credentials);",
+          "rust": "auth.attempt(&email, &password).await?"
+        },
+        {
+          "task": "The current user",
+          "php": "$request->user()",
+          "rust": "user: Authenticated<User>   // a handler parameter"
+        },
+        {
+          "task": "Maybe a user",
+          "php": "Auth::user()   // or null",
+          "rust": "auth.user().await?   // Option<User>"
+        },
+        {
+          "task": "Log out",
+          "php": "Auth::logout();",
+          "rust": "auth.logout().await?"
+        },
+        {
+          "task": "Back to where they were",
+          "php": "return redirect()->intended('/dashboard');",
+          "rust": "Redirect::intended(dashboard::show, ())"
+        }
+      ]
+    },
+    {
+      "type": "cheats",
+      "title": "Commands and scheduling",
+      "lesson": "/learn/structure",
+      "rows": [
+        {
+          "task": "A command",
+          "php": "Artisan::command('inspire', function () {\n    $this->comment(Inspiring::quote());\n});",
+          "rust": "#[command(\"inspire\")]\nasync fn inspire(console: &mut Console, inspiring: Inject<Inspiring>) {\n    console.line(inspiring.quote());\n}"
+        },
+        {
+          "task": "Schedule it",
+          "php": "Schedule::command('inspire')->hourly();",
+          "rust": "schedule.command(\"inspire\").hourly();"
+        },
+        {
+          "task": "Run the scheduler",
+          "php": "php artisan schedule:work",
+          "rust": "laravel schedule:work"
+        }
+      ]
+    },
+    {
+      "type": "cheats",
+      "title": "Testing",
+      "lesson": "/learn/project",
+      "rows": [
+        {
+          "task": "An HTTP test",
+          "php": "public function test_home(): void\n{\n    $this->get('/')->assertOk();\n}",
+          "rust": "#[laravel::test]\nasync fn home(app: Application) {\n    app.get(\"/\").await.assert_ok();\n}"
+        },
+        {
+          "task": "Fake the queue",
+          "php": "Queue::fake();\nQueue::assertPushed(SendInvoice::class);",
+          "rust": "let queue = queue::fake();\nqueue.assert_pushed::<SendInvoice>();"
+        },
+        {
+          "task": "Run the tests",
+          "php": "php artisan test",
+          "rust": "cargo test"
+        }
+      ]
+    },
+    {
+      "type": "cheats",
+      "title": "Everyday commands",
+      "lesson": "/learn/structure",
+      "rows": [
+        {
+          "task": "New project",
+          "php": "laravel new example-app",
+          "rust": "laravel new example-app --rust"
+        },
+        {
+          "task": "Run it locally",
+          "php": "composer run dev",
+          "rust": "laravel dev"
+        },
+        {
+          "task": "A config value",
+          "php": "config('app.name')",
+          "rust": "laravel::config().app.name"
+        },
+        {
+          "task": "Environment",
+          "php": ".env",
+          "rust": ".env   // same file, mostly the same names"
+        },
+        {
+          "task": "Packages",
+          "php": "composer.json / composer require",
+          "rust": "Cargo.toml / cargo add"
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "quizzes": [
+        "laravel-rust",
+        "php",
+        "rust"
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "/learn/glossary",
+      "label": "Glossary"
+    },
+    {
+      "href": "/learn/rust",
+      "label": "Rust for PHP developers"
+    },
+    {
+      "href": "/learn/structure",
+      "label": "Start the course"
+    }
+  ]
+}

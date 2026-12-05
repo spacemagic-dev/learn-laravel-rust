@@ -1,0 +1,229 @@
+{
+  "path": "/learn/glossary",
+  "seoTitle": "Laravel Rust glossary for PHP developers | Space Magic",
+  "description": "Crates, traits, borrowing, Option, Result, extractors, Inertia, fill structs and more: the Rust and Laravel Rust terms you’ll meet, explained in plain words.",
+  "eyebrow": "Glossary",
+  "h1": "Laravel Rust glossary for PHP developers",
+  "intro": "The Rust and Laravel Rust words you’ll meet in the docs, the compiler’s messages and these lessons, each in a few plain sentences, with the closest PHP idea and the lesson where you can see it.",
+  "updated": "Written for laravel-rust 0.1 (public beta, December 2026). Details may change before 1.0.",
+  "blocks": [
+    {
+      "type": "terms",
+      "items": [
+        {
+          "term": "async and .await",
+          "definition": "A function marked `async` can pause at each `.await` while it waits for the database or the network, so the same thread serves other requests meanwhile. Calling an async function only creates the work; `.await` runs it.",
+          "php": "No direct equivalent: a PHP request waits while it blocks.",
+          "lesson": "/learn/rust"
+        },
+        {
+          "term": "Attribute",
+          "definition": "An annotation in `#[ ]` above a struct or function, such as `#[model]`, `#[job]` or `#[middleware]`. Most of Laravel Rust’s attributes generate code when you compile.",
+          "php": "PHP 8 attributes look alike, but Laravel reads its magic at runtime.",
+          "lesson": "/learn/rust"
+        },
+        {
+          "term": "Axum",
+          "definition": "The Rust web library that Laravel Rust’s HTTP layer is built on. You rarely use it directly.",
+          "php": "Symfony’s HttpFoundation, which PHP Laravel builds on.",
+          "lesson": "/learn/journey"
+        },
+        {
+          "term": "Borrow (&)",
+          "definition": "Lending a value without giving it away: `&name` lets a function read `name` while its owner keeps it. The compiler checks that no borrow outlives the value.",
+          "php": "Passing by reference, roughly, except every use is checked when you compile.",
+          "lesson": "/learn/rust"
+        },
+        {
+          "term": "Cargo",
+          "definition": "Rust’s build tool and package manager. `Cargo.toml` lists your dependencies, `cargo build` compiles, `cargo test` runs the tests.",
+          "php": "Composer, plus the compile step PHP doesn’t have.",
+          "lesson": "/learn/structure"
+        },
+        {
+          "term": "Cargo feature",
+          "definition": "An optional part of a dependency that’s compiled only when switched on in `Cargo.toml`, such as `laravel-rust`’s `database-sqlite`. Fewer features mean a smaller, faster build.",
+          "php": "No equivalent: a Composer package is all or nothing.",
+          "lesson": "/learn/structure"
+        },
+        {
+          "term": "Clone",
+          "definition": "`.clone()` makes an explicit copy of a value, so two owners can each have one. Rust never copies anything large behind your back.",
+          "php": "Assigning a PHP string or array, which copies it for you.",
+          "lesson": "/learn/rust"
+        },
+        {
+          "term": "Crate",
+          "definition": "A Rust package. Your app is a crate (its library is called `app`), and `laravel-rust` is a crate it depends on.",
+          "php": "A Composer package.",
+          "lesson": "/learn/structure"
+        },
+        {
+          "term": "Derive",
+          "definition": "`#[derive(...)]` writes a standard trait implementation for you from a struct’s fields, such as `Serialize` for JSON or `Queueable` for jobs.",
+          "php": "No direct equivalent; closest is adding a trait to a class.",
+          "lesson": "/learn/rust"
+        },
+        {
+          "term": "Extractor",
+          "definition": "A handler parameter that Laravel fills in from the request before your code runs: `Valid<SignUp>`, `Authenticated<User>`, `Session`, or a model loaded from the URL.",
+          "php": "Method injection in a controller, such as a FormRequest or Request argument.",
+          "lesson": "/learn/journey"
+        },
+        {
+          "term": "Fill struct",
+          "definition": "An input struct marked `fills = User`. It lists the only columns a request may write, and `create!(User { ..form })` copies it into a new row.",
+          "php": "`$fillable` on an Eloquent model.",
+          "lesson": "/learn/forms"
+        },
+        {
+          "term": "Handler",
+          "definition": "An async function that answers a request and returns a page, JSON or a redirect.",
+          "php": "A controller method.",
+          "lesson": "/learn/journey"
+        },
+        {
+          "term": "Inertia",
+          "definition": "The bridge between server routes and React pages: a handler names a page and its data, and React draws it, without a separate JSON API.",
+          "php": "The same Inertia you’d use with PHP Laravel.",
+          "lesson": "/learn/journey"
+        },
+        {
+          "term": "Input struct",
+          "definition": "A struct marked `#[laravel::input]` that describes the form or JSON a route expects, with rules on each field. Its handler only runs once every rule passes.",
+          "php": "A FormRequest class and its `rules()`.",
+          "lesson": "/learn/forms"
+        },
+        {
+          "term": "Job",
+          "definition": "A struct with a `#[job]` `handle` method that a queue worker runs later, with retries if it fails.",
+          "php": "A job class that implements `ShouldQueue`.",
+          "lesson": "/learn/jobs"
+        },
+        {
+          "term": "Kernel",
+          "definition": "The first and last stop of every request: it runs the global middleware, logs the request and sends the response.",
+          "php": "The HTTP kernel behind `public/index.php`.",
+          "lesson": "/learn/journey"
+        },
+        {
+          "term": "Macro",
+          "definition": "Code ending in `!`, such as `create!`, `props!` or `println!`, that expands into more code when you compile, so its result is type-checked too.",
+          "php": "No equivalent: Laravel’s magic happens while the app runs.",
+          "lesson": "/learn/rust"
+        },
+        {
+          "term": "Middleware",
+          "definition": "Code that runs before and after handlers, written as a `#[middleware]` function that calls `next.run(request)`.",
+          "php": "A middleware class with `handle($request, $next)`.",
+          "lesson": "/learn/journey"
+        },
+        {
+          "term": "Migration",
+          "definition": "A Rust file in `database/migrations` that changes the database’s structure. Migrations are compiled into the app and only go forward: there’s no rollback.",
+          "php": "A migration class, without `down()`.",
+          "lesson": "/learn/models"
+        },
+        {
+          "term": "Model",
+          "definition": "A struct marked `#[model]`, one field per column, with typed query helpers such as `Post::votes.gt(100)`.",
+          "php": "An Eloquent model.",
+          "lesson": "/learn/models"
+        },
+        {
+          "term": "Module (mod)",
+          "definition": "A Rust file or folder that’s part of the crate. Rust ignores a file until a parent module names it with a `mod` line.",
+          "php": "PSR-4 autoloading, except nothing loads until it’s declared.",
+          "lesson": "/learn/structure"
+        },
+        {
+          "term": "Option",
+          "definition": "A value that may be missing: `Some(value)` or `None`. The compiler makes you handle `None` before you can use the value.",
+          "php": "A value that might be `null`.",
+          "lesson": "/learn/rust"
+        },
+        {
+          "term": "Ownership",
+          "definition": "Every value has exactly one owner and is freed when that owner goes away. Assigning a value moves it, unless you borrow it with `&` or `.clone()` it.",
+          "php": "No equivalent: PHP’s garbage collector manages memory.",
+          "lesson": "/learn/rust"
+        },
+        {
+          "term": "Props",
+          "definition": "The data a handler sends to a React page, written with `props! { name => value }`.",
+          "php": "The array you pass to `Inertia::render`.",
+          "lesson": "/learn/journey"
+        },
+        {
+          "term": "Queue worker",
+          "definition": "A long-running process, `laravel queue:work`, that takes jobs from the queue and runs them.",
+          "php": "`php artisan queue:work`.",
+          "lesson": "/learn/jobs"
+        },
+        {
+          "term": "Result and ?",
+          "definition": "A function that can fail returns `Result`: `Ok(value)` or `Err(error)`. Writing `?` after a call returns the error early, so failures are visible in the code.",
+          "php": "Exceptions and try/catch.",
+          "lesson": "/learn/rust"
+        },
+        {
+          "term": "Route model binding",
+          "definition": "Naming a model as a handler parameter, with `{post}` in the URL, loads it by its key or answers 404.",
+          "php": "The same, with type-hinted controller parameters.",
+          "lesson": "/learn/project"
+        },
+        {
+          "term": "Session",
+          "definition": "Per-visitor data kept between requests and found by an encrypted cookie. Logging in stores the user in it.",
+          "php": "Laravel’s sessions.",
+          "lesson": "/learn/auth"
+        },
+        {
+          "term": "sqlx",
+          "definition": "The Rust database library underneath Laravel Rust’s models and queries.",
+          "php": "PDO.",
+          "lesson": "/learn/models"
+        },
+        {
+          "term": "Struct",
+          "definition": "A named group of typed fields: Rust’s main way to shape data, where PHP would use an array or a class.",
+          "php": "A class with typed properties.",
+          "lesson": "/learn/rust"
+        },
+        {
+          "term": "Tokio",
+          "definition": "The async runtime Laravel Rust runs on. It juggles thousands of paused tasks across a few threads.",
+          "php": "No direct equivalent; closest is PHP-FPM’s pool of workers.",
+          "lesson": "/learn/journey"
+        },
+        {
+          "term": "Trait",
+          "definition": "A set of methods a type promises to have, implemented with `impl Trait for Type`.",
+          "php": "An interface. (PHP’s traits are different: they share code.)",
+          "lesson": "/learn/rust"
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "quizzes": [
+        "laravel-rust",
+        "rust"
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "/learn/cheat-sheet",
+      "label": "PHP vs Rust cheat sheet"
+    },
+    {
+      "href": "/learn/rust",
+      "label": "Rust for PHP developers"
+    },
+    {
+      "href": "/learn/structure",
+      "label": "Start the course"
+    }
+  ]
+}

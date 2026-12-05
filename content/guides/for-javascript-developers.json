@@ -1,0 +1,172 @@
+{
+  "path": "/learn/for-javascript-developers",
+  "seoTitle": "Laravel Rust for JavaScript & Node.js devs | Space Magic",
+  "description": "Coming from Express, NestJS or Next.js? Laravel Rust mapped to what you know: routes, middleware, a Prisma-like ORM, BullMQ-style queues, auth and React.",
+  "eyebrow": "Guide for JavaScript developers",
+  "h1": "Laravel Rust for JavaScript and Node.js developers",
+  "intro": "You already know half of this stack: the front end is React and TypeScript, built with Vite. The server is Rust with Laravel’s conventions, one framework covering routing, the database, queues, validation and auth, where a Node app usually needs a library for each.",
+  "updated": "Written for laravel-rust 0.1 (public beta, December 2026). Details may change before 1.0.",
+  "blocks": [
+    {
+      "type": "map",
+      "title": "What you know, in Laravel Rust",
+      "from": "Node.js and TypeScript",
+      "rows": [
+        [
+          "Express or Fastify routes",
+          "Route files: `src/routes/web.rs` for pages, `src/routes/api.rs` for JSON"
+        ],
+        [
+          "Middleware `(req, res, next)`",
+          "`#[middleware]` functions that call `next.run(request)`"
+        ],
+        [
+          "Prisma or Drizzle models",
+          "`#[model]` structs with typed queries, checked when you compile"
+        ],
+        [
+          "`prisma migrate`",
+          "`laravel make:migration` and `laravel migrate`",
+          "Migrations are Rust files and only go forward."
+        ],
+        [
+          "Zod schemas",
+          "`#[laravel::input]` structs with `#[validate(...)]` rules"
+        ],
+        [
+          "BullMQ",
+          "Queued jobs and `laravel queue:work`, with retries and backoff"
+        ],
+        [
+          "Passport.js or Auth.js sessions",
+          "Sessions, `Auth<User>` and CSRF protection, built in"
+        ],
+        [
+          "Next.js pages that fetch their data",
+          "Handlers that render React pages with their data, through Inertia"
+        ],
+        [
+          "`npm run dev` with nodemon",
+          "`laravel dev`: the server, a queue worker and Vite together"
+        ],
+        [
+          "Jest or Vitest with supertest",
+          "`#[laravel::test]` functions with `app.get(\"/\")`"
+        ],
+        [
+          "`async`/`await` on promises",
+          "`async`/`.await` on futures",
+          "Futures don’t start until awaited, unlike promises."
+        ]
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "A JSON route",
+      "left": {
+        "label": "Express",
+        "code": "app.get('/api/version', (req, res) => {\n  res.json({ version: '1.0.0' });\n});"
+      },
+      "right": {
+        "label": "Laravel Rust",
+        "code": "// src/routes/api.rs: every URL here starts with /api\nroute.get(\"/version\", async || {\n    Json(json!({ \"version\": \"1.0.0\" }))\n});"
+      }
+    },
+    {
+      "type": "compare",
+      "title": "Validating a request body",
+      "left": {
+        "label": "Zod",
+        "code": "const SignUp = z.object({\n  email: z.string().email(),\n  name: z.string().max(50),\n});\n\nconst body = SignUp.parse(req.body);"
+      },
+      "right": {
+        "label": "Laravel Rust",
+        "code": "#[laravel::input]\n#[validate(anyone)]\npub struct SignUp {\n    #[validate(required, email)]\n    email: String,\n    #[validate(required, max_length(50))]\n    name: String,\n}\n\npub async fn store(Valid(body): Valid<SignUp>) -> laravel::Result<Redirect> {\n    // runs only when every rule passed\n}"
+      },
+      "note": "Invalid input never reaches the handler: browsers are sent back to the form with the errors, and API clients get a 422 with the errors as JSON."
+    },
+    {
+      "type": "text",
+      "title": "What will feel different",
+      "body": [
+        "It’s compiled. Saving a file rebuilds and restarts the server in a few seconds, and in exchange a typo in a column, a route or a prop type is an error before the app runs.",
+        "There’s no `undefined`. A value that might be missing is an `Option`, and the compiler makes you handle the empty case. Errors are values too: functions return `Result`, and `?` passes an error up, much like an `await` that can reject.",
+        "Ownership is the one genuinely new idea: each value has one owner, and you lend it with `&` or copy it with `.clone()`. Lesson 7 walks through it with the compiler errors you’ll actually see.",
+        "Your front-end skills carry straight over: pages live in `resources/js/pages`, written in React and TypeScript, using Inertia’s `<Form>` and `<Link>`."
+      ]
+    },
+    {
+      "type": "path",
+      "title": "Where to start",
+      "steps": [
+        {
+          "href": "/learn/rust",
+          "title": "Rust for PHP developers",
+          "why": "Ownership, `Option`, `Result` and `async` with real compiler errors; just swap “PHP” for “JavaScript”."
+        },
+        {
+          "href": "/learn/journey",
+          "title": "A request’s journey",
+          "why": "How a request reaches your handler and how the React page gets its data."
+        },
+        {
+          "href": "/learn/forms",
+          "title": "Forms & validation",
+          "why": "Typed input structs in place of Zod, with a real form to break."
+        },
+        {
+          "href": "/learn/project",
+          "title": "Final project",
+          "why": "A full feature from the database table to the React page."
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "items": [
+        {
+          "q": "Do I write the front end in Rust?",
+          "a": "No. Pages are React and TypeScript, built with Vite. Rust runs on the server, and Inertia hands each page its data."
+        },
+        {
+          "q": "Is it faster than Node.js?",
+          "a": "Laravel’s own published benchmark compares it with PHP’s Laravel (about 18 times the requests per second on the same server), not with Node. Rust compiles to native code without a garbage collector, but measure your own workload before deciding."
+        },
+        {
+          "q": "Can I type my page props in TypeScript?",
+          "a": "Yes. Each page declares the shape of its props, matching what its handler sends."
+        },
+        {
+          "q": "How hard is Rust after JavaScript?",
+          "a": "The syntax is familiar: closures, modules, `async` and `await`. Ownership and borrowing are the new part, and the compiler explains its errors well."
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "quizzes": [
+        "laravel-rust",
+        "node",
+        "rust"
+      ]
+    }
+  ],
+  "related": [
+    {
+      "href": "/learn/for-python-developers",
+      "label": "For Python developers"
+    },
+    {
+      "href": "/learn/for-rust-developers",
+      "label": "For Rust developers"
+    },
+    {
+      "href": "/learn/cheat-sheet",
+      "label": "PHP vs Rust cheat sheet"
+    },
+    {
+      "href": "/learn/glossary",
+      "label": "Glossary"
+    }
+  ]
+}

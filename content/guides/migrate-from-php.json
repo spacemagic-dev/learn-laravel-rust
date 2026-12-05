@@ -1,0 +1,211 @@
+{
+  "path": "/learn/migrate-laravel-php-to-rust",
+  "seoTitle": "Migrate Laravel PHP to Laravel Rust: a plan | Space Magic",
+  "description": "A step-by-step plan for moving a Laravel PHP app to Laravel Rust: what to move first, running both on one database, and what you’ll have to rewrite.",
+  "eyebrow": "Migration",
+  "h1": "Moving a Laravel PHP app to Rust, one piece at a time",
+  "intro": "Don’t rewrite everything at once. Run Laravel Rust next to your PHP app, behind the same proxy and on the same database, and move one part at a time, starting where Rust pays off most. This is the plan we’d follow.",
+  "updated": "Written for laravel-rust 0.1.4, 3 December 2026.",
+  "blocks": [
+    {
+      "type": "checklist",
+      "title": "Should you migrate at all?",
+      "columns": [
+        {
+          "label": "Good reasons",
+          "tone": "yes",
+          "items": [
+            "Hosting bills driven by many PHP worker processes",
+            "Slow, heavy endpoints or jobs that eat CPU and memory",
+            "Lots of open connections: WebSockets, streaming, long polling",
+            "A large codebase where compile-time checks would catch real bugs"
+          ]
+        },
+        {
+          "label": "Reasons to stay on PHP",
+          "tone": "no",
+          "items": [
+            "The app is fast enough and cheap enough already",
+            "It’s built on Nova, Filament, Livewire or Cashier",
+            "Nobody on the team wants to work in Rust",
+            "Laravel Rust is still in beta, and you can’t spare time for upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "The plan",
+      "items": [
+        {
+          "title": "List what you have",
+          "body": "Write down every route, job, scheduled command and package. Mark each one: easy to port (JSON endpoints, Inertia pages, jobs), needs rework (Blade and Livewire screens, packages with no Rust equivalent), or stays in PHP for now (admin panels)."
+        },
+        {
+          "title": "Put one proxy in front of both",
+          "body": "Send every request through a reverse proxy such as Caddy or nginx, and route by path. At first everything goes to PHP. Moving a route to Rust is then a one-line change, and so is moving it back."
+        },
+        {
+          "title": "Share the database, with one owner",
+          "body": "Point Laravel Rust at the same database and write `#[model]` structs for the tables it needs. Both frameworks record migrations in a table called `migrations`, so let PHP keep making schema changes during the move and don’t run Rust migrations against the shared database."
+        },
+        {
+          "title": "Move background work first",
+          "body": "Scheduled tasks and queued jobs have no sessions and no UI, and they’re often the heaviest code. Give Rust its own queue connection: a PHP worker can’t run a Rust job, and a Rust worker can’t run a PHP one."
+        },
+        {
+          "title": "Then the busy, stateless endpoints",
+          "body": "APIs, webhooks and public pages without login come next. Measure response times and memory before and after, so you know the move paid off."
+        },
+        {
+          "title": "Move logged-in areas one section at a time",
+          "body": "Don’t count on sharing a login session between the two apps. Move whole sections, such as all of `/account`, or move login itself early. Passwords carry over: Laravel Rust checks the bcrypt `$2y$` hashes that PHP Laravel writes by default, so nobody has to reset theirs."
+        },
+        {
+          "title": "Switch off PHP",
+          "body": "When nothing routes to PHP any more, hand the schema to Laravel Rust: make the current schema its starting point (the migrations guide covers schema dumps), then remove the PHP app and its workers."
+        }
+      ]
+    },
+    {
+      "type": "map",
+      "title": "Where each piece goes",
+      "from": "Laravel PHP",
+      "rows": [
+        [
+          "Eloquent models",
+          "`#[model]` structs with typed queries",
+          "Column names and types are checked when you compile."
+        ],
+        [
+          "Form requests",
+          "`#[laravel::input]` structs with `#[validate(...)]` rules"
+        ],
+        [
+          "Inertia pages",
+          "The same React, Vue or Svelte pages",
+          "The handler changes language; the page and its props mostly don’t."
+        ],
+        [
+          "Blade views",
+          "Inertia pages, or views in Jinja syntax"
+        ],
+        [
+          "Livewire components",
+          "Inertia pages with React, Vue or Svelte",
+          "This is usually the biggest rewrite."
+        ],
+        [
+          "Jobs and the scheduler",
+          "Queued jobs and scheduled tasks, with retries and batches"
+        ],
+        [
+          "Policies and gates",
+          "`#[policy]` structs"
+        ],
+        [
+          "Sanctum API tokens",
+          "A `RequestGuard` that checks a hashed token"
+        ],
+        [
+          "Artisan commands",
+          "`#[command]` console commands, run with `laravel`"
+        ],
+        [
+          "`config/*.php` files",
+          "`.env` values read into typed config structs"
+        ]
+      ]
+    },
+    {
+      "type": "specs",
+      "title": "What takes the time",
+      "rows": [
+        [
+          "Quick",
+          "Models, JSON endpoints, jobs and scheduled tasks",
+          "The concepts map one to one; most of the work is typing it out in Rust."
+        ],
+        [
+          "Quick, if you use Inertia",
+          "Pages",
+          "The front end carries over; only the handlers behind it are rewritten."
+        ],
+        [
+          "Slow",
+          "Blade and Livewire screens",
+          "They have to be rebuilt as Inertia pages or Jinja views."
+        ],
+        [
+          "Slow",
+          "Packages with no Rust equivalent",
+          "Admin panels, billing and anything else you got from a package is now your code."
+        ],
+        [
+          "Ongoing",
+          "Learning Rust",
+          "Plan for a slower first month. The compiler is strict, and that’s where the safety comes from."
+        ]
+      ]
+    },
+    {
+      "type": "faq",
+      "items": [
+        {
+          "q": "Can Laravel PHP and Laravel Rust share a database?",
+          "a": "Yes. Both speak PostgreSQL, MySQL, MariaDB and SQLite. Let one side own the schema while both run, because both record migrations in a table called `migrations`."
+        },
+        {
+          "q": "Will my users have to reset their passwords?",
+          "a": "Not if the PHP app uses bcrypt, which is Laravel’s default. Laravel Rust checks `$2y$`, `$2a$` and `$2b$` bcrypt hashes. Apps that switched to Argon2 need a plan for rehashing."
+        },
+        {
+          "q": "Can the two apps share a login session?",
+          "a": "Don’t plan on it. Move whole sections of the app at a time so a visitor stays on one side, or move login early."
+        },
+        {
+          "q": "Do I have to rewrite my front end?",
+          "a": "Not if it’s built with Inertia. Laravel Rust renders the same React, Vue or Svelte pages, so the work is in the Rust handlers that send their props."
+        },
+        {
+          "q": "How long does a migration take?",
+          "a": "It depends on the app more than on the framework. Move one job or one endpoint first; how long that takes tells you how fast the rest will go."
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "quizzes": [
+        "laravel-rust",
+        "php",
+        "rust"
+      ],
+      "title": "Check your team is ready"
+    },
+    {
+      "type": "cta",
+      "title": "Planning a move from Laravel PHP?",
+      "body": "Space Magic builds with both. We can review your app, tell you what’s worth moving, and plan or do the migration with your team.",
+      "label": "Talk to Space Magic",
+      "href": "https://spacemagic.dev/?utm_source=learn&utm_medium=guide&utm_campaign=migration"
+    }
+  ],
+  "related": [
+    {
+      "href": "/learn/is-laravel-rust-production-ready",
+      "label": "Is it production-ready?"
+    },
+    {
+      "href": "/learn/cheat-sheet",
+      "label": "PHP vs Rust cheat sheet"
+    },
+    {
+      "href": "/learn/rust",
+      "label": "Rust for PHP developers"
+    },
+    {
+      "href": "/learn/infrastructure",
+      "label": "What it runs on"
+    }
+  ]
+}
