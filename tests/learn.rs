@@ -63,6 +63,6 @@ async fn the_structure_lesson_never_shows_the_env_file(app: Application) {
         .satisfies("files", |files: Vec<Value>| {
             files
                 .iter()
-                .any(|file| file["path"] == ".env" && file["source"].is_null())
+                .all(|file| file["path"] != ".env" || file["source"].is_null())
         });
 }
