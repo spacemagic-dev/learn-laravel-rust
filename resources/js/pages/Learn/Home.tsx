@@ -71,7 +71,16 @@ export default function Home({ transcript }: { transcript: string }) {
                     </h1>
                     <p className="max-w-2xl text-[17px] leading-relaxed text-zinc-600 dark:text-zinc-400">
                         Eight visual lessons, built into the app they teach. Every file, table and line of code you see
-                        is read live from this project, so nothing is a screenshot and nothing goes stale.
+                        is read live from this project, so nothing is a screenshot and nothing goes stale.{' '}
+                        <a
+                            href="https://github.com/spacemagic-dev/learn-laravel-rust"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="font-medium text-primary underline-offset-4 hover:underline"
+                        >
+                            Fork it on GitHub
+                        </a>{' '}
+                        and show us what you build.
                     </p>
                     <div className="flex flex-wrap gap-3">
                         <Link
