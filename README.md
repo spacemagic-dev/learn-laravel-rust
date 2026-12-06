@@ -21,15 +21,10 @@ You need Rust (through rustup) and Node.js.
 
 ```sh
 cp .env.example .env
+cargo run -- key:generate
+cargo run -- migrate
 npm install
 npm run dev
-```
-
-`.env.example` uses Postgres. To use SQLite instead, which is what the live site runs on, set:
-
-```
-DB_CONNECTION=sqlite
-DATABASE_URL=sqlite://storage/app/database.sqlite?mode=rwc
 ```
 
 Then open http://localhost:8000. The lessons are on by default outside production. Set `LESSONS=false` to see the plain starter app.
