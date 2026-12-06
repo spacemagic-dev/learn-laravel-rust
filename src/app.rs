@@ -2,6 +2,7 @@ use laravel::foundation::ApplicationBuilder;
 use laravel::head::{Head, Robots};
 use laravel::{Application, inertia, model};
 
+use crate::config::services::Analytics;
 use crate::http::middleware::{HandleInertiaRequests, example_middleware, lesson_head};
 use crate::models::User;
 use crate::{routes, seo};
@@ -32,6 +33,13 @@ pub fn configure() -> ApplicationBuilder {
             views.minijinja(|environment| {
                 environment.add_function("readable", |url: String| {
                     laravel::view::minijinja::Value::from_serialize(seo::readable(&url))
+                });
+                environment.add_function("analytics_token", || {
+                    laravel::config()
+                        .section::<Analytics>()
+                        .cloudflare_token
+                        .clone()
+                        .unwrap_or_default()
                 });
             });
         })

@@ -68,5 +68,9 @@
             <a href="https://github.com/spacemagic-dev/learn-laravel-rust" target="_blank" rel="noreferrer"
                 class="underline underline-offset-2 hover:text-zinc-700 dark:hover:text-zinc-300">Source on GitHub</a>
         </footer>
+        {% set token = analytics_token() %}
+        {% if token %}
+        <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": {{ token|tojson }}, "spa": true}'></script>
+        {% endif %}
     </body>
 </html>
