@@ -955,7 +955,7 @@ export const notes: Record<string, Note> = {
     target: {
         title: 'Compiled output',
         summary:
-            'Where Cargo puts the built program (target/debug/example-app.exe) and build data. Huge, disposable, never committed. target/queue and target/test are separate copies so the queue worker and tests don’t fight the server over the .exe on Windows.',
+            'Where Cargo puts the built program (target/debug/example-app) and build data. Huge, disposable, never committed. target/queue and target/test are separate copies so the queue worker and tests don’t fight the running server over the same build.',
         layer: 'generated',
         touch: 0,
         php: 'No equivalent: PHP isn’t compiled.',

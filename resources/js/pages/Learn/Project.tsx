@@ -40,7 +40,7 @@ const steps: Step[] = [
         points: [
             '`foreign_id("user_id")` stores which user owns each note.',
             '`word_count` is nullable because nobody knows it yet when the note is saved: the job fills it in later.',
-            'Run it with `laravel migrate`. While `laravel dev` is running on Windows, use `cargo run --target-dir target/test -- migrate` to avoid the locked .exe.',
+            'Run it with `laravel migrate`. While `laravel dev` is running, use `cargo run --target-dir target/test -- migrate` so it doesn’t fight the running server over the same build.',
         ],
     },
     {
